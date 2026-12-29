@@ -1,4 +1,5 @@
 = Exercise 4: Trust Store
+:page-audio-src: exercise-4-trust-store.wav
 :page-transcript-src: exercise-4-trust-store.txt
 :page-lab-minutes: 20
 

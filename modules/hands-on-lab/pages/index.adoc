@@ -1,4 +1,5 @@
 = Hands-on Lab
+:page-audio-src: index.wav
 :page-transcript-src: index.txt
 
 Now it is your turn. This lab mirrors the Walkthrough, but you drive the commands yourself using a separate working directory (`~/lab01-nssdb`) so your lab work stays isolated from the demonstration database (`~/nssdb`).

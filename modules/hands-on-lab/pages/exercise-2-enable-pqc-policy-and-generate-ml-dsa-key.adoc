@@ -1,4 +1,5 @@
 = Exercise 2: Enable PQC Policy and Generate ML-DSA Key
+:page-audio-src: exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.wav
 :page-transcript-src: exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.txt
 :page-lab-minutes: 10
 

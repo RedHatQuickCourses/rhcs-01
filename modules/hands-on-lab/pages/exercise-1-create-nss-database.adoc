@@ -1,4 +1,5 @@
 = Exercise 1: Create NSS Database
+:page-audio-src: exercise-1-create-nss-database.wav
 :page-transcript-src: exercise-1-create-nss-database.txt
 :page-lab-minutes: 10
 

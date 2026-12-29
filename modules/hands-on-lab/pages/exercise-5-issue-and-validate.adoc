@@ -1,4 +1,5 @@
 = Exercise 5: Issue and Validate
+:page-audio-src: exercise-5-issue-and-validate.wav
 :page-transcript-src: exercise-5-issue-and-validate.txt
 :page-lab-minutes: 15
 

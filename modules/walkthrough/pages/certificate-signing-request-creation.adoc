@@ -1,4 +1,5 @@
 = Certificate Signing Request Creation
+:page-audio-src: certificate-signing-request-creation.wav
 :page-transcript-src: certificate-signing-request-creation.txt
 :page-lab-minutes: 15
 

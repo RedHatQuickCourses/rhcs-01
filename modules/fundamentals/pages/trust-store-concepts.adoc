@@ -1,4 +1,5 @@
 = Trust Store Concepts
+:page-audio-src: trust-store-concepts.wav
 :page-transcript-src: trust-store-concepts.txt
 
 Understanding trust stores is essential for certificate validation. A recurring source of real-world certificate problems is simply not knowing _which_ trust store a given application uses -- because there is rarely just one.

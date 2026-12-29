@@ -1,4 +1,5 @@
 = certutil Command Overview
+:page-audio-src: certutil-command-overview.wav
 :page-transcript-src: certutil-command-overview.txt
 
 `certutil` is your entry point into the NSS database -- the primary command-line tool for every database operation you perform in this module. It is provided by the `nss-tools` package.

@@ -1,4 +1,5 @@
 = Certificate Validation
+:page-audio-src: certificate-validation.wav
 :page-transcript-src: certificate-validation.txt
 :page-lab-minutes: 15
 

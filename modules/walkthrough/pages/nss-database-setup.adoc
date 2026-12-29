@@ -1,4 +1,5 @@
 = NSS Database Setup
+:page-audio-src: nss-database-setup.wav
 :page-transcript-src: nss-database-setup.txt
 :page-lab-minutes: 10
 

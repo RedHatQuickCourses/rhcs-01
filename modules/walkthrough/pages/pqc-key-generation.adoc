@@ -1,4 +1,5 @@
 = PQC Key Generation
+:page-audio-src: pqc-key-generation.wav
 :page-transcript-src: pqc-key-generation.txt
 :page-lab-minutes: 10
 

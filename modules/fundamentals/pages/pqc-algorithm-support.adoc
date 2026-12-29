@@ -1,4 +1,5 @@
 = PQC Algorithm Support
+:page-audio-src: pqc-algorithm-support.wav
 :page-transcript-src: pqc-algorithm-support.txt
 
 RHCS 11 includes support for Post-Quantum Cryptography (PQC) algorithms to prepare for the threat that large-scale quantum computers pose to classical public-key cryptography. This course focuses on the ML-DSA signature algorithm.

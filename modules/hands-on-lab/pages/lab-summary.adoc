@@ -1,4 +1,5 @@
 = Lab Summary
+:page-audio-src: lab-summary.wav
 :page-transcript-src: lab-summary.txt
 
 == Skills practiced
