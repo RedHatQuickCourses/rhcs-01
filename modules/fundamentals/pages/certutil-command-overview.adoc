@@ -1,0 +1,117 @@
+= certutil Command Overview
+:page-transcript-src: certutil-command-overview.txt
+
+`certutil` is your entry point into the NSS database -- the primary command-line tool for every database operation you perform in this module. It is provided by the `nss-tools` package.
+
+== The certutil command grammar
+
+`certutil` follows a consistent two-part grammar that makes commands easy to read once you know the pattern:
+
+* An *uppercase letter* is the primary command -- and there is only ever **one** per invocation. For example `-N` (new database), `-L` (list), `-K` (list keys), `-G` (generate key).
+* *Lowercase letters* are options that modify or supply values to that primary command.
+
+The same letter can appear in both cases with different meanings. For example, with the primary command `-K` (list keys), a lowercase `-k` selects a specific key _type_. Reading a command, first find the single uppercase letter to know what it does, then read the lowercase options to know the specifics.
+
+== Common certutil operations
+
+[cols="1,2",options="header"]
+|===
+|Operation |Description
+
+|Database initialization
+|Create a new NSS database with a password (`-N`).
+
+|Key generation
+|Generate RSA, EC, or PQC key pairs (`-G`).
+
+|CSR generation
+|Create certificate signing requests (`-R`).
+
+|Certificate management
+|Import, export, list, and delete certificates (`-A`, `-L`, `-D`).
+
+|Trust store operations
+|Add, remove, and modify trusted CA certificates (`-A`, `-M`, `-D`).
+|===
+
+== Database initialization
+
+Initialize a new NSS database in a directory with `-N`:
+
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -N -d /path/to/db*
+----
+
+This prompts for a password that will be used to encrypt private keys. The uppercase `N` is the standard way to build a new database.
+
+== Key generation options
+
+Generate different key types with `-G`. The key type is set with `-k`; RSA uses `-g` for key size, while elliptic-curve and PQC algorithms use `-q` for the curve/parameter set:
+
+[source,console,subs="verbatim,quotes"]
+----
+# RSA key (traditional) -- size via -g (2048, 3072, 4096)
+$ *certutil -G -d /path/to/db -k rsa -g 2048*
+
+# EC key (elliptic curve) -- curve via -q (e.g. secp256r1, nistp384)
+$ *certutil -G -d /path/to/db -k ec -q secp256r1*
+
+# ML-DSA key (PQC) -- parameter set via -q (ml-dsa-44/65/87)
+$ *certutil -G -d /path/to/db -k mldsa -q ml-dsa-65*
+----
+
+PQC key generation is covered in depth in xref:pqc-algorithm-support.adoc[PQC Algorithm Support].
+
+== Certificate management
+
+[source,console,subs="verbatim,quotes"]
+----
+# List all certificates
+$ *certutil -L -d /path/to/db*
+
+# View a specific certificate by nickname
+$ *certutil -L -d /path/to/db -n "nickname"*
+
+# Import/add a certificate (requires input file, trust flags, nickname)
+$ *certutil -A -d /path/to/db -n "nickname" -t "trust-flags" -i cert.pem*
+
+# Delete a certificate
+$ *certutil -D -d /path/to/db -n "nickname"*
+----
+
+A few practical notes:
+
+* Nicknames that contain spaces must be quoted, for example `"Example Root CA"`. Many practitioners use underscores in nicknames to avoid quoting on the command line.
+* For a certificate on an HSM token, the nickname is prefixed with the token name and a colon, for example `Entrust:MyCert`, and you specify the token with `-h`.
+
+[WARNING]
+====
+There are two deletion commands, and the difference matters:
+
+* `-D` deletes the *certificate* only.
+* `-F` deletes the *certificate and its key*.
+
+Know exactly which you intend. A good habit is to treat certificate deletion and key deletion as two deliberate, separate actions. On an HSM, remember that `certutil -D` is sent through the PKCS#11 library module, and the HSM may refuse to honor it.
+====
+
+== Trust store operations
+
+Managing trusted CA certificates uses the same primary commands plus trust flags (`-t`):
+
+[source,console,subs="verbatim,quotes"]
+----
+# Add a trusted CA
+$ *certutil -A -d /path/to/db -n "CA Cert" -t "CT,C,C" -i ca.pem*
+
+# List only trusted CAs (filter for the CA flag)
+$ *certutil -L -d /path/to/db | grep CT*
+
+# Modify the trust attributes of an existing certificate
+$ *certutil -M -d /path/to/db -n "CA Cert" -t "CT,C,"*
+
+# Remove a trusted CA
+$ *certutil -D -d /path/to/db -n "CA Cert"*
+----
+
+The `-M` (modify) command is how you change trust flags after import -- you supply the new flags with `-t`. Trust flags and their meanings are detailed in xref:trust-store-concepts.adoc[Trust Store Concepts].

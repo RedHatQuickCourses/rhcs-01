@@ -1,0 +1,108 @@
+= PQC Algorithm Support
+:page-transcript-src: pqc-algorithm-support.txt
+
+RHCS 11 includes support for Post-Quantum Cryptography (PQC) algorithms to prepare for the threat that large-scale quantum computers pose to classical public-key cryptography. This course focuses on the ML-DSA signature algorithm.
+
+== ML-DSA (Module-Lattice Digital Signature Algorithm)
+
+ML-DSA is a quantum-resistant signature algorithm standardized by NIST as *FIPS 204*. The name decodes directly: *ML* = Module-Lattice and *DSA* = Digital Signature Algorithm. Its security rests on lattice mathematics rather than the integer-factorization or discrete-log problems that RSA and EC rely on, and that lattice basis is what makes it resistant to quantum attack. ML-DSA derives from the CRYSTALS-Dilithium submission to the NIST PQC process.
+
+Key features:
+
+* Based on lattice cryptography (quantum-resistant).
+* Three parameter sets: ML-DSA-44, ML-DSA-65, and ML-DSA-87.
+* Larger key and signature sizes compared to RSA/EC.
+* Longer signature and certificate-handling times than RSA/EC, driven largely by those larger sizes.
+
+== PQC key types in RHCS 11
+
+Each ML-DSA parameter set maps to a NIST security level:
+
+[cols="1,2,2",options="header"]
+|===
+|Algorithm |certutil flags |Security level
+
+|ML-DSA-44
+|`-k mldsa -q ml-dsa-44`
+|NIST Level 2 (128-bit equivalent)
+
+|ML-DSA-65
+|`-k mldsa -q ml-dsa-65`
+|NIST Level 3 (192-bit equivalent)
+
+|ML-DSA-87
+|`-k mldsa -q ml-dsa-87`
+|NIST Level 5 (256-bit equivalent)
+|===
+
+NOTE: NIST security categories and their classical-strength equivalents follow FIPS 204. See https://csrc.nist.gov/pubs/fips/204/final[NIST FIPS 204,window=_blank].
+
+[TIP]
+====
+*Recommendation:* Use *ML-DSA-65* as the course default (it is the RHCS 11 default). Reserve ML-DSA-87 for challenge work or advanced, long-lived scenarios that justify the largest sizes.
+====
+
+== Algorithm identifiers
+
+When generating PQC keys, `certutil` uses `-k mldsa` together with a parameter set passed via `-q` (for example `ml-dsa-65`). Note that it is a separate parameter set value, not a combined token like `mldsa65`:
+
+[source,console,subs="verbatim,quotes"]
+----
+# Generate ML-DSA-65 key pair (course default)
+$ *certutil -G -d /path/to/db -k mldsa -q ml-dsa-65*
+
+# Generate ML-DSA-87 key pair (challenge / advanced only)
+$ *certutil -G -d /path/to/db -k mldsa -q ml-dsa-87*
+
+# Generate ML-DSA-44 key pair (minimum)
+$ *certutil -G -d /path/to/db -k mldsa -q ml-dsa-44*
+----
+
+== Key size considerations
+
+PQC keys and signatures are dramatically larger than traditional algorithms:
+
+[cols="2,2,2",options="header"]
+|===
+|Algorithm |Public key size |Signature size
+
+|RSA-2048
+|256 bytes
+|256 bytes
+
+|ECDSA P-256
+|65 bytes (uncompressed)
+|64 bytes
+
+|ML-DSA-87
+|2592 bytes
+|4627 bytes
+|===
+
+The impact of these sizes is felt across the system:
+
+* Larger certificate files.
+* Increased network bandwidth for certificate transmission.
+* More storage required for certificate databases, and larger individual database transactions.
+* Longer processing times for signature operations.
+
+By default, a PQC certificate is roughly 10 to 20 times the size of a classical certificate. At scale this overhead needs real performance evaluation -- it is not something existing sizing assumptions account for.
+
+.Deep dive: CPU microarchitecture and PQC performance
+[%collapsible]
+====
+Lattice mathematics benefits from wide SIMD instructions (the AVX-512 family). RHEL recognizes CPU instruction sets as microarchitecture levels; the *v4* level includes the AVX-512 flags that process lattice math fastest. RHEL 10 can leverage both v3 and v4.
+
+PQC does not _require_ v4 to work -- it simply runs the lattice math faster when v4 is available. Realizing that speedup needs:
+
+* A CPU that exposes the relevant instructions (roughly a 2022-or-newer processor), and
+* A kernel able to access those CPU calls (RHEL 9.6+ for the RHEL 9 line, or RHEL 10+).
+
+Without v4, ML-DSA still functions; it just processes more slowly, which matters most at scale.
+====
+
+== FIPS mode status
+
+ML-DSA is standardized under FIPS 204, but at the time of this course the FIPS validation for these algorithms has not been finalized -- the standards were only recently submitted to NIST for formal review. As a result you cannot yet use ML-DSA in FIPS mode.
+
+Instead, this module enables PQC through a *preview crypto subpolicy* (`DEFAULT:TEST-PQ`). The next section covers trust stores; the mechanics of enabling the crypto policy are demonstrated in xref:walkthrough:pqc-key-generation.adoc[PQC Key Generation].

@@ -1,12 +1,19 @@
-= An Example Quick Course
+= PKI Command Line Essentials
+:page-transcript-src: index.txt
 :navtitle: Home
 
 == Introduction
 
-Course Title: Course title FIXME
+Course Title: PKI Command Line Essentials (RHCS Enablement -- Module 01)
 
 Description:
-Course description FIXME
+This module builds foundational Network Security Services (NSS) and `certutil`
+skills for Red Hat Certificate System (RHCS) 11 and Post-Quantum Cryptography
+(PQC). You work directly with NSS databases, PQC keys, certificate signing
+requests (CSRs), and trust stores at the command line. It deliberately does
+*not* cover CA topology or `pkispawn` -- those are addressed in later modules.
+This is the foundational module; all later CA modules (3, 6, and 7) build on the
+skills practiced here.
 
 Duration: pass:[<span class="course-total-duration" aria-live="polite">…</span>]
 
@@ -14,17 +21,19 @@ Duration: pass:[<span class="course-total-duration" aria-live="polite">…</span
 
 On completing this course, you should be able to:
 
-* Observable, measurable objective...
-* Observable, measurable objective...
-* Observable, measurable objective...
+* Describe NSS database architecture and how RHCS uses it to store keys and certificates.
+* Use `certutil` for certificate and key management in an NSS database.
+* Generate Post-Quantum Cryptography (PQC) key pairs using ML-DSA.
+* Create certificate signing requests (CSRs), including requests with Subject Alternative Names.
+* Manage trust stores and perform certificate validation at the command line.
 
 == Prerequisites
 
 This course assumes that you have the following prior experience:
 
-* Course or experience...
-* Course or experience...
-* Course or experience...
+* Basic Linux command-line skills.
+* An understanding of PKI concepts (certificates, keys, and CSRs).
+* Access to a lab system (`pki-admin-1`) where you can run commands as `lab-user` with `sudo`.
 
 NOTE: **Use of Artificial Intelligence:**
 This publication contains content or media that is generated or assisted by AI tools. All the Training deliverables have primarily human authorship, and all content was reviewed by a human domain expert.

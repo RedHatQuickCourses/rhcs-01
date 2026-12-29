@@ -1,0 +1,43 @@
+Exercise 5: Issue and Validate
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Sign the Exercise 3 CSR with the Lab Root CA. Run the following command on multiple lines:
+
+"certutil -C -d ~/lab01-nssdb -c Lab Root CA -m 1001 -v 12"
+"-i ~/lab-server.csr -o ~/lab-server-cert.pem"
+"-f ~/lab01-nssdb/password.txt"
+
+Step 3: Confirm subject and issuer, and verify against the Root CA PEM. Run:
+
+"openssl x509 -in ~/lab-server-cert.pem -noout -subject -issuer"
+"openssl verify -CAfile ~/lab-root-ca.pem ~/lab-server-cert.pem"
+
+Checkpoint: Issuer is "Lab Root CA". The verify command prints "OK".
+
+Step 4: System trust fails, then succeeds after adding the lab Root CA as an anchor. Run:
+
+"openssl verify -CApath /etc/pki/tls/certs/ ~/lab-server-cert.pem || true"
+"sudo cp ~/lab-root-ca.pem /etc/pki/ca-trust/source/anchors/"
+"sudo update-ca-trust"
+"openssl verify -CApath /etc/pki/tls/certs/ ~/lab-server-cert.pem"
+
+Checkpoint: The first verify command fails. The second verify command, after adding the anchor, prints "OK".
+
+Important note: Adding a training CA to system anchors affects this host's trust store. Remove the anchor file and run "sudo update-ca-trust" again to undo it when you are finished.
+
+Verification checkpoints summary
+
+Verify that all of the following have been completed:
+
+NSS database initialized with a password file.
+
+DEFAULT:TEST-PQ enabled. Two mldsa orphan keys are listed.
+
+CSR and SAN CSR created from CKA_IDs. SAN contrast is confirmed.
+
+Lab Root CA created showing "CTu,Cu,Cu". Import database shows "CT,C,C".
+
+Trust modified and restored. Imported CA deleted.
+
+End-entity certificate issued and verified against both the PEM and the system anchors.

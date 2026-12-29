@@ -1,0 +1,133 @@
+= Certificate Validation
+:page-transcript-src: certificate-validation.txt
+:page-lab-minutes: 15
+
+Using the CSR and Root CA created earlier, you now issue an end-entity certificate and verify it -- first against the Root CA PEM, then against the operating-system trust store.
+
+== Verify certificate signatures
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Sign `~/server.csr` with the `Example Root CA` (this creates `~/server-cert.pem`):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -C -d ~/nssdb -c "Example Root CA" -m 1001 -v 12 \*
+*  -i ~/server.csr -o ~/server-cert.pem \*
+*  -f ~/nssdb/password.txt*
+----
++
+Here `-C` signs a request, `-c` names the issuing CA, `-m` sets the serial number, and `-v` sets the validity in months.
+. Confirm the subject and issuer:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl x509 -in ~/server-cert.pem -noout -subject -issuer*
+----
++
+Expected output (issuer matches Example Root CA):
++
+[source,subs="verbatim"]
+----
+subject=C=US, ST=North Carolina, L=Raleigh, O=Red Hat Example Organization, OU=Engineering, CN=Test PQC Server
+issuer=CN=Example Root CA,ou=PKI,o=Red Hat Example Organization
+----
+. Verify the end-entity certificate against the Root CA PEM:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem*
+----
++
+Expected output:
++
+[source,subs="verbatim"]
+----
+~/server-cert.pem: OK
+----
+
+== Check certificate identity
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Inspect the issued certificate (algorithm and extensions). The output is long because ML-DSA keys are large, so limit it:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl x509 -in ~/server-cert.pem -text -noout | head -40*
+----
+
+== Validate against the trust store
+
+`openssl verify` uses a PEM trust file or the system store -- _not_ the NSS database directly. Export from NSS (already done as `~/example-root-ca.pem`) or point at that PEM with `-CAfile`.
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Successful verify with the exported Root CA:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem*
+----
++
+Expected output: `~/server-cert.pem: OK`
+. Failure against the system trust store (the lab Root CA is not yet a system anchor):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl verify -CApath /etc/pki/tls/certs/ ~/server-cert.pem || true*
+----
++
+Expected: verification fails (`unable to get local issuer certificate` or similar).
+. Add the lab Root CA to the system trust anchors (requires root), then re-verify:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *sudo cp ~/example-root-ca.pem /etc/pki/ca-trust/source/anchors/*
+$ *sudo update-ca-trust*
+$ *openssl verify -CApath /etc/pki/tls/certs/ ~/server-cert.pem*
+----
++
+Expected output: `~/server-cert.pem: OK`
++
+[NOTE]
+======
+Adding a training CA to the system anchors affects this host's trust store. Remove the anchor file and run `update-ca-trust` again if you need to undo it after the exercise.
+======
+
+== Troubleshoot validation errors
+
+Common error scenarios and solutions:
+
+[cols="2,2,3",options="header"]
+|===
+|Error |Cause |Solution
+
+|`unable to get local issuer certificate`
+|Missing root or intermediate CA certificate.
+|Add the missing CA certificate to the trust store.
+
+|`certificate has expired`
+|Certificate validity period has passed.
+|Request a new certificate or extend validity (a CA operation).
+
+|`self signed certificate in certificate chain`
+|Root CA not trusted by the verifier you are using.
+|Supply the Root CA PEM (`-CAfile`) or import it into the trust store with appropriate trust flags.
+|===
+
+Worked examples for each:
+
+[source,console,subs="verbatim,quotes"]
+----
+# unable to get local issuer certificate -- find the issuer, then point verify at the Root CA PEM
+$ *openssl x509 -in ~/server-cert.pem -noout -issuer*
+$ *openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem*
+
+# certificate has expired -- check the validity dates
+$ *openssl x509 -in ~/server-cert.pem -noout -dates*
+
+# self signed certificate in certificate chain -- supply or import the Root CA
+$ *openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem*
+$ *certutil -A -d ~/nssdb-trust-import -n "Example Root CA" -t "CT,C,C" \*
+*  -i ~/example-root-ca.pem -f ~/nssdb/password.txt*
+----
+
+NOTE: A `self signed certificate in certificate chain` error is often caused by a chain certificate not being trusted in the correct order. Load trust from the root down to the certificate you are validating -- recall that NSS will not recognize a subordinate CA added before its root is trusted.

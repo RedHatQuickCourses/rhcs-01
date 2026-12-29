@@ -1,0 +1,137 @@
+= Certificate Signing Request Creation
+:page-transcript-src: certificate-signing-request-creation.txt
+:page-lab-minutes: 15
+
+A certificate signing request (CSR) packages a public key and a subject identity for a CA to sign. Here you create CSRs that reuse the ML-DSA keys generated earlier, referencing each key by its CKA_ID.
+
+== Create a CSR with a PQC key
+
+Create a CSR that reuses an existing private key. List keys with `-K`, then pass that key's CKA_ID to `-k` on the `-R` (request) command.
+
+[IMPORTANT]
+====
+Do not use `-k mldsa` / `-q` here -- those flags generate a _new_ key. On `-R`, `-k` takes the hex CKA_ID of an _existing_ key.
+====
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. List the private keys and note the CKA_ID (hex) of the key to use:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -K -d ~/nssdb -f ~/nssdb/password.txt*
+----
++
+Example listing:
++
+[source,subs="verbatim"]
+----
+< 0> mldsa    cd119c8066fcc626cb4f202b69a7bced985ff87f   (orphan)
+< 1> mldsa    54ba3b868a7b6af38de322422fba56f019212b67   (orphan)
+----
++
+For key `< 0>`, the `-k` value is the hex CKA_ID (`cd119c8066fcc626cb4f202b69a7bced985ff87f` in this example). Use the ID from _your_ listing.
+. Generate the CSR with a full subject DN and that existing key:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -R -d ~/nssdb \*
+*  -k cd119c8066fcc626cb4f202b69a7bced985ff87f \*
+*  -n "Test PQC Server" \*
+*  -s "CN=Test PQC Server,OU=Engineering,O=Red Hat Example Organization,L=Raleigh,ST=North Carolina,C=US" \*
+*  -o ~/server.csr -f ~/nssdb/password.txt*
+----
++
+Replace the `-k` value with your chosen CKA_ID. `-n` sets the certificate nickname for this request (it is not used on bare key generation with `-G`).
+
+== Add Subject Alternative Names
+
+For certificates that require SAN (for example server certificates), use another existing key and add the `--extSAN` option.
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Generate a second CSR with SAN entries:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -R -d ~/nssdb \*
+*  -k 54ba3b868a7b6af38de322422fba56f019212b67 \*
+*  -n "server1.redhat.example.com" \*
+*  -s "CN=server1.redhat.example.com,O=Red Hat Example Organization,C=US" \*
+*  -o ~/server-san.csr -f ~/nssdb/password.txt \*
+*  --extSAN "dns:server1.redhat.example.com,dns:server1,ip:192.168.1.100"*
+----
++
+Replace `-k` with a CKA_ID from your `certutil -K` output.
+
+NOTE: `--extSAN` is one of the easiest ways to add Subject Alternative Names -- a single string with `dns:`, `ip:`, and similar prefixes. Other mechanisms (such as `-8`) also exist.
+
+== Verify CSR contents
+
+This is where you move from `certutil` to `openssl` for inspection.
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Display the CSR subject:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/server.csr -noout -subject*
+----
++
+Expected output:
++
+[source,subs="verbatim"]
+----
+subject=C=US, ST=North Carolina, L=Raleigh, O=Red Hat Example Organization, OU=Engineering, CN=Test PQC Server
+----
+. View the CSR in text format:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/server.csr -text -noout*
+----
++
+Expected sections (note the ML-DSA public-key algorithm -- the key material scrolls extensively because PQC keys are large):
++
+[source,subs="verbatim"]
+----
+Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: C = US, ST = North Carolina, L = Raleigh, O = Red Hat Example Organization, OU = Engineering, CN = Test PQC Server
+        Subject Public Key Info:
+            Public Key Algorithm: ML-DSA-65
+----
+. Confirm `~/server.csr` has _no_ Subject Alternative Name extension:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/server.csr -text -noout | grep -A1 "Subject Alternative Name:" || true*
+----
++
+Expected: no SAN lines (empty grep result).
+. Confirm `~/server-san.csr` _includes_ SAN:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/server-san.csr -text -noout | grep -A1 "Subject Alternative Name:"*
+----
++
+Expected output:
++
+[source,subs="verbatim"]
+----
+            X509v3 Subject Alternative Name:
+                DNS:server1.redhat.example.com, DNS:server1, IP Address:192.168.1.100
+----
+
+.Tip: controlling subject output format
+[%collapsible]
+====
+`openssl` can print the subject in RFC 2253 order (reversed, CN first, no spaces between components) with `-nameopt RFC2253`:
+
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/server.csr -noout -subject -nameopt RFC2253*
+----
+
+This is handy when a downstream tool expects a particular DN string format.
+====

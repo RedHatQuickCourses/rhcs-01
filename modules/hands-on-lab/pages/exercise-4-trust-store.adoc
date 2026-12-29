@@ -1,0 +1,83 @@
+= Exercise 4: Trust Store
+:page-transcript-src: exercise-4-trust-store.txt
+:page-lab-minutes: 20
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Create a self-signed Lab Root CA (interactive prompts; no heredoc):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -S -d ~/lab01-nssdb -n "Lab Root CA" \*
+*  -s "CN=Lab Root CA,ou=PKI,o=Red Hat Example Organization" \*
+*  -t "CT,C,C" -x -k mldsa -q ml-dsa-65 -v 120 \*
+*  -f ~/lab01-nssdb/password.txt \*
+*  --keyUsage certSigning,crlSigning \*
+*  -2*
+----
++
+Answer the prompts:
++
+* Type until the random-seed meter is full, then Enter.
+* `CA certificate?` -> `y`
+* `Path length` -> `-1`
+* `Critical extension?` -> `y`
+. List certificates and keys:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -L -d ~/lab01-nssdb*
+$ *certutil -K -d ~/lab01-nssdb -f ~/lab01-nssdb/password.txt*
+----
++
+[TIP]
+======
+*Checkpoint:* `Lab Root CA` shows `CTu,Cu,Cu`. `-K` lists `NSS Certificate DB:Lab Root CA` (not orphan) for that key.
+======
+. Export the Root CA PEM:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -L -d ~/lab01-nssdb -n "Lab Root CA" -a > ~/lab-root-ca.pem*
+----
+. Import into a second database and confirm cert-only trust (`CT,C,C`):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *mkdir -p ~/lab01-trust-test*
+$ *chmod 700 ~/lab01-trust-test*
+$ *certutil -N -d ~/lab01-trust-test -f ~/lab01-nssdb/password.txt*
+$ *certutil -A -d ~/lab01-trust-test -n "Lab Root CA" -t "CT,C,C" \*
+*  -i ~/lab-root-ca.pem -f ~/lab01-nssdb/password.txt*
+$ *certutil -L -d ~/lab01-trust-test*
+----
++
+[TIP]
+======
+*Checkpoint:* `Lab Root CA` shows `CT,C,C` (no `u`).
+======
+. Change trust, list, restore, list:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -M -d ~/lab01-trust-test -n "Lab Root CA" -t "CT,C,"*
+$ *certutil -L -d ~/lab01-trust-test*
+$ *certutil -M -d ~/lab01-trust-test -n "Lab Root CA" -t "CT,C,C"*
+$ *certutil -L -d ~/lab01-trust-test*
+----
++
+[TIP]
+======
+*Checkpoint:* Trust shows `CT,C,`, then `CT,C,C` again.
+======
+. Delete the imported CA from the trust-test database:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -D -d ~/lab01-trust-test -n "Lab Root CA"*
+$ *certutil -L -d ~/lab01-trust-test*
+----
+
+[TIP]
+====
+*Checkpoint:* No certificates remain in `~/lab01-trust-test`.
+====

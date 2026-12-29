@@ -1,0 +1,68 @@
+PQC Key Generation
+
+With an NSS database in place, you can generate keys. This walkthrough uses ML-DSA-65, the course-default Post-Quantum Cryptography algorithm.
+
+Important: ML-DSA key types are rejected by NSS under the plain DEFAULT crypto policy. You will see the error SEC_ERROR_INVALID_ARGS. You must enable the DEFAULT:TEST-PQ subpolicy before generating PQC keys.
+
+Enable the PQC crypto policy
+
+RHEL uses system-wide crypto policies to control which algorithms applications may use. On the current lab image, ML-DSA for certutil requires DEFAULT:TEST-PQ.
+
+Available policies include:
+
+DEFAULT, which provides balanced security. ML-DSA via certutil is not enabled without a PQC subpolicy.
+
+DEFAULT:TEST-PQ, which is the course requirement for ML-DSA and related PQC algorithms. This is a preview subpolicy.
+
+LEGACY, which enables weaker algorithms for compatibility.
+
+FUTURE, which enables stronger algorithms only.
+
+FIPS, which provides FIPS 140 compliant algorithms.
+
+Step 1: Ensure you are logged in to pki-admin-1 and have root access.
+
+Step 2: Show the current policy by running "update-crypto-policies --show".
+
+Step 3: Install the PQC preview policy package if needed. Run "sudo dnf install -y crypto-policies-pq-preview crypto-policies-scripts".
+
+Step 4: Set the system-wide crypto policy by running "sudo update-crypto-policies --set DEFAULT:TEST-PQ".
+
+Note: ExperimentalValueWarning lines for ML-KEM and ML-DSA values are expected with DEFAULT:TEST-PQ. The policy applies to new process starts. A reboot is recommended for a full system-wide apply. Restart affected services when present, such as httpd or pki-tomcatd.
+
+Step 5: Verify the policy and NSS tooling by running "update-crypto-policies --show" and "rpm -q nss-tools".
+
+Expected policy output is "DEFAULT:TEST-PQ".
+
+If the system was already configured for PQC, no reboot is required. On a freshly set policy, reboot, or at minimum restart the affected services, before generating ML-DSA keys.
+
+Generate an ML-DSA-65 key pair
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Generate the key pair by running "certutil -G -d ~/nssdb -k mldsa -q ml-dsa-65".
+
+You are prompted for the database password with the message "Enter Password or Pin for NSS Certificate DB:".
+
+Enter the database password you set during initialization, then type on the keyboard until the entropy meter fills.
+
+Important: The -G flag generates a key only. Do not use -n here. Nicknames apply when you create a certificate or CSR using the flags -S, -R, or -C, not at bare key generation.
+
+To skip the interactive password prompt, supply the password file. Run "certutil -G -d ~/nssdb -k mldsa -q ml-dsa-65 -f ~/nssdb/password.txt".
+
+With the -f flag, the command goes straight to entropy generation.
+
+Verify key creation
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: List the private keys by running "certutil -K -d ~/nssdb". This lists keys without certificates.
+
+Expected output shows one orphan key per -G run. The CKA_ID hash values are unique per key. Example output:
+
+"< 0> mldsa    cd119c8066fcc626cb4f202b69a7bced985ff87f   (orphan)"
+"< 1> mldsa    54ba3b868a7b6af38de322422fba56f019212b67   (orphan)"
+
+The key type is mldsa. Keys from -G appear as (orphan) until a certificate is created or imported and bound to the key. That step uses -n on the certificate, not -G.
+
+Note the CKA_ID hex values from your listing. You reference them when creating CSRs next.

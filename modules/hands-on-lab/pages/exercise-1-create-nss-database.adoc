@@ -1,0 +1,31 @@
+= Exercise 1: Create NSS Database
+:page-transcript-src: exercise-1-create-nss-database.txt
+:page-lab-minutes: 10
+
+Follow the same primary setup as the Walkthrough, but use `~/lab01-nssdb` for your lab work so it stays separate from the walkthrough database (`~/nssdb`).
+
+NOTE: `certutil` is provided by `nss-tools` (`sudo dnf install -y nss-tools` if needed).
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Create the database directory and password file, then initialize with `-f`:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *mkdir -p ~/lab01-nssdb*
+$ *chmod 700 ~/lab01-nssdb*
+$ *echo 'RedHat123!@#' > ~/lab01-nssdb/password.txt*
+$ *chmod 600 ~/lab01-nssdb/password.txt*
+$ *certutil -N -d ~/lab01-nssdb -f ~/lab01-nssdb/password.txt*
+----
+. Verify the files and the empty certificate list:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *ls -l ~/lab01-nssdb/*
+$ *certutil -L -d ~/lab01-nssdb*
+----
+
+[TIP]
+====
+*Checkpoint:* `cert9.db`, `key4.db`, `password.txt`, and `pkcs11.txt` are present; `certutil -L` shows only the header line.
+====

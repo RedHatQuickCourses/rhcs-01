@@ -1,0 +1,37 @@
+= Exercise 2: Enable PQC Policy and Generate ML-DSA Key
+:page-transcript-src: exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.txt
+:page-lab-minutes: 10
+
+[WARNING]
+====
+Enable `DEFAULT:TEST-PQ` before ML-DSA key generation, or NSS rejects the key type.
+====
+
+. Ensure you are logged in to `pki-admin-1` and have root access.
+. Enable the course crypto policy:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *sudo dnf install -y crypto-policies-pq-preview crypto-policies-scripts*
+$ *sudo update-crypto-policies --set DEFAULT:TEST-PQ*
+$ *update-crypto-policies --show*
+$ *rpm -q nss-tools*
+----
++
+[TIP]
+======
+*Checkpoint:* Policy shows `DEFAULT:TEST-PQ`.
+======
+. Generate two ML-DSA-65 keys (no `-n` on `-G`), then list them:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -G -d ~/lab01-nssdb -k mldsa -q ml-dsa-65 -f ~/lab01-nssdb/password.txt*
+$ *certutil -G -d ~/lab01-nssdb -k mldsa -q ml-dsa-65 -f ~/lab01-nssdb/password.txt*
+$ *certutil -K -d ~/lab01-nssdb -f ~/lab01-nssdb/password.txt*
+----
+
+[TIP]
+====
+*Checkpoint:* Two `mldsa (orphan)` keys appear. Note both CKA_ID hex values -- you need them in Exercise 3.
+====

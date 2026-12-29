@@ -1,0 +1,10 @@
+= Fundamentals
+:page-transcript-src: index.txt
+
+This section establishes the conceptual foundation for PKI command-line work with Red Hat Certificate System (RHCS) 11. Before you create a single key, you need a clear mental model of _where_ RHCS keeps its cryptographic material and _how_ the tooling talks to it.
+
+You will learn how RHCS is built on a Network Security Services (NSS) database, what the three database files do, and why the module that bridges NSS to a Hardware Security Module (HSM) is the single most common source of HSM trouble. You then meet `certutil`, the primary command-line interface to that database, and learn its consistent grammar of one uppercase primary command plus lowercase options.
+
+The section also introduces RHCS 11 support for Post-Quantum Cryptography (PQC) -- specifically the ML-DSA signature algorithm -- and the practical consequences of its much larger keys and signatures. Finally, it covers trust stores: the difference between the operating-system trust store and the many application-specific stores (NSS databases, Java keystores, OpenSSL bundles), the NSS trust flags, and how certificate validation walks a chain from an end-entity certificate up to a trusted root.
+
+These concepts underpin every hands-on task in the Walkthrough and Lab that follow, and every CA module later in the curriculum.

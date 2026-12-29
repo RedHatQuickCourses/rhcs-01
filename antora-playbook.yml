@@ -1,6 +1,6 @@
 site:
-  title: FIXME Course Title
-  start_page: REPLACEREPONAME::index.adoc
+  title: PKI Command Line Essentials
+  start_page: rhcs-01::index.adoc
 
 antora:
   extensions:

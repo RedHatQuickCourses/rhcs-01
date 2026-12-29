@@ -1,0 +1,51 @@
+NSS Database Setup
+
+The first step in any NSS work is creating and initializing a database. This page demonstrates two ways to initialize it: interactively, and with a password file for non-interactive use.
+
+Note: The certutil command is provided by the nss-tools package. Install it if it is not already available by running "sudo dnf install -y nss-tools".
+
+Initialize a new NSS database
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Create a working directory for the database and lock down its permissions. The 700 mode ensures nobody but the owner can access the database. Run "mkdir -p ~/nssdb" and then "chmod 700 ~/nssdb".
+
+Step 3: Initialize the database with the -N flag. Run "certutil -N -d ~/nssdb".
+
+You are prompted for a password that will encrypt the private keys stored in the database. The prompt reads: "Enter a password which will be used to encrypt your keys. The password should be at least 8 characters long, and should contain at least one non-alphabetic character. Enter new password:" followed by "Re-enter password:".
+
+Important reminder: Choose a strong password because it encrypts all private keys in the database.
+
+Alternative: initialize with a password file
+
+For automation, you can supply the password from a file with the -f flag instead of typing it interactively.
+
+If ~/nssdb was already initialized interactively, running "certutil -N" on it again prompts to change the password rather than initializing fresh. Remove the existing database files first, then initialize with the password file.
+
+Step 1: Remove any existing database files and create a password file. Single quotes are required because the example password contains a special character, which bash would otherwise treat as history expansion. Run:
+
+"rm -f ~/nssdb/cert9.db ~/nssdb/key4.db ~/nssdb/pkcs11.txt"
+
+Then: "echo 'RedHat123!@#' > ~/nssdb/password.txt"
+
+Then: "chmod 600 ~/nssdb/password.txt"
+
+Finally: "certutil -N -d ~/nssdb -f ~/nssdb/password.txt"
+
+With the -f flag, initialization completes without an interactive password prompt. Use this password-file database for the remaining walkthrough steps that pass "-f ~/nssdb/password.txt".
+
+Verify database creation
+
+Step 1: List the database files by running "ls -l ~/nssdb/". You should see the three core files plus the password file you created. Expected output is:
+
+"-rw------. 1 user user 28672 Oct 26 10:15 cert9.db"
+"-rw------. 1 user user 36864 Oct 26 10:15 key4.db"
+"-rw------. 1 user user    13 Oct 26 10:15 password.txt"
+"-rw------. 1 user user   451 Oct 26 10:15 pkcs11.txt"
+
+Step 2: List the database contents by running "certutil -L -d ~/nssdb". The output should be empty, showing just the column headers with the three trust-flag categories:
+
+"Certificate Nickname                    Trust Attributes"
+"                                        SSL,S/MIME,JAR/XPI"
+
+With an initialized, empty database in place, you are ready to generate keys.

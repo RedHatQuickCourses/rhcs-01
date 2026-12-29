@@ -1,0 +1,49 @@
+= Exercise 3: Create CSRs
+:page-transcript-src: exercise-3-create-csrs.txt
+:page-lab-minutes: 15
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Create a CSR from the first key (replace `-k` with that key's CKA_ID from Exercise 2):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -R -d ~/lab01-nssdb \*
+*  -k REPLACE_WITH_CKA_ID \*
+*  -n "lab-server.redhat.example.com" \*
+*  -s "CN=lab-server.redhat.example.com,OU=Training,O=Red Hat Example Organization,L=Raleigh,ST=North Carolina,C=US" \*
+*  -o ~/lab-server.csr -f ~/lab01-nssdb/password.txt*
+----
+. Display the subject:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/lab-server.csr -noout -subject*
+----
++
+[TIP]
+======
+*Checkpoint:* Subject matches your `-s` value.
+======
+. Create a SAN CSR from the second key (replace `-k` with the other CKA_ID):
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -R -d ~/lab01-nssdb \*
+*  -k REPLACE_WITH_CKA_ID \*
+*  -n "lab-server1.redhat.example.com" \*
+*  -s "CN=lab-server1.redhat.example.com,O=Red Hat Example Organization,C=US" \*
+*  -o ~/lab-server-san.csr -f ~/lab01-nssdb/password.txt \*
+*  --extSAN "dns:lab-server1.redhat.example.com,dns:lab-server1,ip:192.168.1.100"*
+----
+. Confirm SAN presence versus absence:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl req -in ~/lab-server.csr -text -noout | grep -A1 "Subject Alternative Name:" || true*
+$ *openssl req -in ~/lab-server-san.csr -text -noout | grep -A1 "Subject Alternative Name:"*
+----
+
+[TIP]
+====
+*Checkpoint:* The first command is empty; the second shows DNS/IP SAN lines.
+====

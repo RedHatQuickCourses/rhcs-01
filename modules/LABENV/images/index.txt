@@ -1,0 +1,19 @@
+Lab Environment
+
+This module is hands-on and requires a Red Hat Enterprise Linux, or RHEL system with Red Hat Certificate System tooling available.
+
+Accessing the lab system
+
+Log in to the lab host "pki-admin-1" as the user "lab-user". Commands that modify the system, such as installing packages, changing the system-wide crypto policy, or writing to the OS trust store, require root access. Use sudo for those operations. All certutil operations in this module run against NSS databases in your home directory, so they do not require root.
+
+Required tooling
+
+The certutil command is provided by the nss-tools package. You should confirm it is installed, and install it if needed. Run rpm -q nss-tools to check. If it's not installed, run sudo dnf install -y nss-tools.
+
+OpenSSL, the openssl command, is used alongside certutil for inspecting and verifying certificates and certificate signing requests. It is present on a default RHEL installation.
+
+Working directories
+
+This course uses four main working directories. The first is ~/nssdb, which is the instructor walkthrough database. The second is ~/nssdb-trust-import, a second cert-only database used in the walkthrough to demonstrate trust store imports. The third is ~/lab01-nssdb, your own lab database, kept separate from the walkthrough database. And the fourth is ~/lab01-trust-test, a second database you create during the lab to practice imports.
+
+It's important to remember that each NSS database directory is created with chmod 700 so that only its owner can read the private keys it contains.

@@ -1,0 +1,7 @@
+Walkthrough
+
+This section is the instructor-led demonstration: a guided, end-to-end tour of the certutil and openssl operations that the Fundamentals section described in the abstract. Everything here runs against a disposable test NSS database located at ~/nssdb, so you can experiment freely without touching a production Certificate System.
+
+You follow a complete lifecycle. You create and initialize an NSS database, both interactively and with a password file. You enable the system crypto policy required for PQC. You generate ML-DSA-65 keys. You build certificate signing requests, including one with Subject Alternative Names. You stand up a self-signed example Root CA. You import and manage trust in a second database. You issue an end-entity certificate. And finally, you validate that certificate against both a PEM trust anchor and the operating system trust store.
+
+Follow along on your own system as the commands are introduced. The Lab that follows asks you to repeat these same steps independently, so treat this walkthrough as the worked example you will reproduce.

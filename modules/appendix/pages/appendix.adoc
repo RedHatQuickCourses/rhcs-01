@@ -1,7 +1,167 @@
 = Appendix
+:page-transcript-src: appendix.txt
 
-FIXME: Content for Appendix...
+== Command Reference
 
-== Resources
+=== certutil quick reference
+
+[cols="2,3",options="header"]
+|===
+|Command |Purpose
+
+|`certutil -N -d <db>`
+|Initialize a new NSS database.
+
+|`certutil -L -d <db>`
+|List certificates.
+
+|`certutil -K -d <db>`
+|List private keys.
+
+|`certutil -G -d <db> -k <type> [-q <param>]`
+|Generate a key pair (no `-n`; nickname is for CSR/cert steps).
+
+|`certutil -R -d <db> -k <cka_id> -n <nick> -s <subject>`
+|Create a CSR from an existing key (CKA_ID from `-K`).
+
+|`certutil -A -d <db> -n <nick> -t <trust> -i <file>`
+|Add/import a certificate.
+
+|`certutil -D -d <db> -n <nick>`
+|Delete a certificate (and its key if present in the same DB).
+
+|`certutil -M -d <db> -n <nick> -t <trust>`
+|Modify trust attributes.
+
+|`certutil -S -d <db> -n <nick> -s <subject> -x`
+|Create a self-signed certificate.
+
+|`certutil -C -d <db> -c <issuer> -i <csr> -o <cert>`
+|Sign a certificate request.
+|===
+
+=== OpenSSL quick reference
+
+[cols="2,3",options="header"]
+|===
+|Command |Purpose
+
+|`openssl req -text -noout -in <csr>`
+|View CSR contents.
+
+|`openssl x509 -text -noout -in <cert>`
+|View certificate contents.
+
+|`openssl verify -CAfile <ca> <cert>`
+|Verify a certificate against a PEM CA.
+
+|`openssl s_client -connect <host:port>`
+|Test a TLS connection.
+
+|`openssl x509 -in <cert> -noout -dates`
+|Show certificate validity period.
+
+|`openssl x509 -in <cert> -noout -issuer`
+|Show certificate issuer.
+
+|`openssl x509 -in <cert> -noout -subject`
+|Show certificate subject.
+|===
+
+== Troubleshooting Guide
+
+=== Common issues and solutions
+
+[cols="2,3,3",options="header"]
+|===
+|Issue |Symptom |Solution
+
+|Database locked
+|`SEC_ERROR_LEGACY_DATABASE: ... database is in an old, unsupported format`
+|Remove old database files and reinitialize with `certutil -N`.
+
+|Wrong password
+|`certutil: unable to authenticate to token`
+|Verify the password and check the password-file contents.
+
+|Insufficient permissions
+|`SEC_ERROR_PKCS11_DEVICE_ERROR`
+|Check file permissions on the database directory (should be `700`).
+
+|Missing intermediate cert
+|`unable to get local issuer certificate`
+|Add the intermediate CA to the trust store or chain file.
+
+|Expired certificate
+|`certificate has expired`
+|Request a new certificate, or adjust the system time for testing.
+
+|Key not found
+|`could not find certificate named "X": SEC_ERROR_BAD_DATABASE`
+|Verify the nickname, list keys with `-K`, regenerate if necessary.
+
+|PQC algorithm unsupported
+|`mldsa65 is neither a key-type... SEC_ERROR_INVALID_ARGS`
+|Set `DEFAULT:TEST-PQ`, confirm with `update-crypto-policies --show`, and verify NSS supports ML-DSA.
+|===
+
+=== Log file locations
+
+When troubleshooting PKI operations, check these logs:
+
+* NSS operations: typically no logs -- use the `-v` flag for verbose output.
+* System crypto policy: `/var/log/messages` or `journalctl`.
+* OpenSSL operations: use the `-debug` flag for detailed output.
+
+== Additional Resources
+
+=== Documentation
+
+* Red Hat Certificate System 11 Documentation: https://access.redhat.com/documentation/en-us/red_hat_certificate_system/[access.redhat.com,window=_blank]
+* NSS Tools Reference: https://firefox-source-docs.mozilla.org/security/nss/tools/[firefox-source-docs.mozilla.org,window=_blank]
+* NIST Post-Quantum Cryptography: https://csrc.nist.gov/projects/post-quantum-cryptography[csrc.nist.gov,window=_blank]
+* NIST FIPS 204 (ML-DSA): https://csrc.nist.gov/pubs/fips/204/final[csrc.nist.gov,window=_blank]
+
+=== Training materials
+
+* Module 2: Directory Server Installation and Management
+* Module 3: Root CA Installation
+* Module 4: RHCS Web UI
+* Module 5: RHCS Command Line (`pki` client)
+
+=== Best practices
+
+. Always use strong database passwords (12+ characters, mixed case, numbers, symbols).
+. Keep password files secure (mode `600`) and never commit them to version control.
+. Use ML-DSA-65 for course enablement; ML-DSA-87 for challenge/advanced only.
+. Maintain certificate chain files for all issued certificates.
+. Regularly verify certificate expiration dates.
+. Document subject DN conventions for your organization.
+. Back up NSS databases before major changes.
+. Test certificate validation in development before production deployment.
+
+== Summary
+
+This module covered essential PKI command-line operations required for RHCS 11 and PQC certificate management.
+
+*Key concepts:*
+
+* NSS database architecture and file structure.
+* `certutil` command for certificate and key operations.
+* PQC algorithm support (ML-DSA) in RHCS 11.
+* Trust store management and certificate validation.
+* System crypto policies and PQC enablement.
+
+*Practical skills:*
+
+* Initialize and manage NSS databases.
+* Generate PQC key pairs (ML-DSA-65).
+* Create certificate signing requests.
+* Import and manage trusted CA certificates.
+* Validate certificate chains and troubleshoot errors.
+
+*Next module:* Module 2 builds on these CLI skills to install and configure Red Hat Directory Server, which serves as the backend database for RHCS Certificate Authority instances.
+
+== Course PDF
 
 link:{attachmentsdir}/{page-component-name}.pdf[Download Course PDF]

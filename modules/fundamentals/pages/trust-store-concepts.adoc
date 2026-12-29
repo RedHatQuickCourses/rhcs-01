@@ -1,0 +1,132 @@
+= Trust Store Concepts
+:page-transcript-src: trust-store-concepts.txt
+
+Understanding trust stores is essential for certificate validation. A recurring source of real-world certificate problems is simply not knowing _which_ trust store a given application uses -- because there is rarely just one.
+
+== System-wide trust stores
+
+Linux systems maintain a trust store for system-wide certificate validation:
+
+[cols="2,3",options="header"]
+|===
+|Path |Purpose
+
+|`/etc/pki/ca-trust/source/anchors/`
+|User-managed trust anchors. Drop CA certificates you want trusted at the OS level here.
+
+|`/etc/pki/tls/certs/ca-bundle.crt`
+|System-wide CA bundle, generated from the trust sources.
+
+|`/etc/pki/tls/certs/ca-bundle.trust.crt`
+|Extended trust bundle with additional metadata.
+|===
+
+After adding a certificate to the anchors directory, regenerate the bundles with:
+
+[source,console,subs="verbatim,quotes"]
+----
+$ *sudo update-ca-trust*
+----
+
+The anchors directory is effectively the drop-point for certificates you want trusted system-wide; `update-ca-trust` rebuilds the two bundles that applications actually validate against.
+
+== Application-specific trust stores
+
+Many applications maintain their *own* trust stores and do not consult the OS trust store at all:
+
+* *NSS databases* -- used by RHCS, Firefox, Thunderbird, and others.
+* *Java keystores (JKS, PKCS#12)* -- used by many Java applications, including Keycloak. Access is typically via the `keytool` command at the OS level, which is a separate mechanism this module does not cover.
+* *OpenSSL custom stores* -- a PKCS#7 bundle or a concatenation of certificates in a single file. By default, `openssl` commands use the system-wide store; they only need separate management when you deliberately point them at a custom store (`-CAfile`, `-CApath`, and similar).
+
+[WARNING]
+====
+Do not assume an application honors the OS trust store. Red Hat Satellite, for example, historically did not use the OS trust store by default -- a certificate trusted system-wide was still not trusted by Satellite until loaded into Satellite's own store (a fallback to the OS store was added later for specific scenarios). Certificate System itself uses only its own NSS database, and Directory Server uses only its own `certutil` database. The practical rule: learn which trust store your specific application uses, because renewing or adding a certificate means updating the _right_ store.
+====
+
+For Certificate System work, the toolset is pleasantly narrow: NSS database + `certutil` + `openssl`, plus some PKCS#12 commands when exporting certificates between databases.
+
+== Trust flags (C, T, P)
+
+NSS trust flags determine how a certificate is used. They occupy three comma-separated slots -- *SSL*, *S/MIME*, and *object-signing* -- and within a slot the letters mean:
+
+*C -- Trusted CA:*
+
+* The certificate is trusted as a CA for that slot.
+* Required for importing a CA that should issue trusted certificates.
+
+*T -- Client authentication (SSL slot):*
+
+* Trusted for SSL/TLS client authentication.
+* Often combined with `C` for a CA trusted for both server and client TLS.
+
+*P -- Peer trust:*
+
+* The certificate is a trusted peer.
+* Used for direct trust relationships.
+
+Common trust-flag combinations:
+
+[cols="1,3",options="header"]
+|===
+|Flags |Meaning
+
+|`CT,C,C`
+|Trusted CA for SSL (C+T), S/MIME (C), and object-signing (C).
+
+|`C,,`
+|Trusted CA for SSL only (not also marked for client auth).
+
+|`P,,`
+|Trusted peer certificate.
+
+|`u,u,u`
+|User certificate (private key present in this database; not trusted as a CA).
+
+|`,,`
+|No explicit trust.
+|===
+
+NOTE: You will often see a subordinate CA imported with empty trust (`,,`) when the root above it is already trusted -- trust is inherited from the trusted root, so the subordinate does not need its own trust flags. You will see this behavior directly in the Walkthrough.
+
+== Certificate validation chains
+
+Certificate validation follows a chain of trust from the certificate under validation up to a trusted root. Three roles appear in any chain:
+
+. *End-entity certificate* -- the certificate being validated (not a CA).
+. *Subordinate CA certificate(s)* -- one or more CA certificates between the end-entity and the root; each is signed by a higher CA.
+. *Root CA certificate* -- a self-signed trust anchor.
+
+A *subordinate CA* is any CA signed by a root (or by another subordinate) -- it does not matter whether the chain is one level deep or five. *Intermediate CA* is a common, descriptive term for a subordinate that sits between other CAs in a longer chain (for example root -> subordinate 1 -> subordinate 2 -> end-entity, where subordinate 1 is often called the intermediate). Both remain subordinate CAs; "intermediate" describes position, not a separate certificate type.
+
+=== Validation process
+
+. Verify the end-entity certificate signature using the issuer's public key.
+. Verify the issuer certificate signature using _its_ issuer's public key.
+. Continue until reaching a trusted root CA.
+. Verify all certificates are within their validity period.
+. Check for revocation (CRL or OCSP).
+
+=== Common validation errors
+
+* Untrusted root CA (root not in the trust store).
+* Expired certificate.
+* Broken chain (a missing subordinate CA certificate).
+* Signature verification failure.
+* Certificate revoked.
+
+[IMPORTANT]
+====
+*Chain length is a real-world constraint, not just theory.* Most applications validate only two levels reliably -- the root and a single issuing CA. Once a third tier is introduced, many applications (routers performing deep inspection are a frequent offender) fail to traverse the full chain. Three tiers is already problematic for many things; adding another subordinate makes it worse.
+
+This is also why *bridged CAs* -- where an internal chain is bridged off a shared public root to shorten the inspection path -- are strongly discouraged: because the internal and external chains share a root CA, systems that do not completely separate the two infrastructures end up trying to traverse the wrong chain. Be aware the concept exists, but avoid recommending it.
+====
+
+.Deep dive: a PQC trust-chain traversal bug
+[%collapsible]
+====
+During ML-DSA testing, a trust chain built specifically for ML-DSA support failed to validate in both Firefox and an internal application when the chain had more than one level. The combined size of the ML-DSA certificates exceeded what the validation code could hold while traversing back from issuing CA to intermediate to root, and it raised an algorithm exception.
+
+The root cause was that the traversal logic did not properly walk the directory structure -- with RSA the smaller combined size happened to fit, masking the bug. Once the traversal was fixed, the larger ML-DSA sizes were no longer a problem. The lesson: large PQC certificates expose chain-handling weaknesses that smaller classical certificates hid.
+====
+
+NOTE: *NSS import ordering matters.* If you try to add a subordinate CA before its root is trusted in the database, NSS will not recognize it. Import the root CA first; adding the subordinate afterward is then almost automatic, because NSS sees that you already trust the root.

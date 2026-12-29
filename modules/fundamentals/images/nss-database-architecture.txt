@@ -1,0 +1,47 @@
+NSS Database Architecture
+
+Network Security Services, or NSS, is Mozilla's cryptographic library. Red Hat Certificate System, or RHCS, and many other applications, including Firefox and Thunderbird, use NSS for certificate and key storage. Understanding the NSS database is foundational because, at its core, RHCS is an application that talks to an NSS database.
+
+How RHCS uses NSS
+
+Picture the layers on a certificate system host. The RHCS application runs on the system. It communicates with an NSS database to store and retrieve keys. A PKCS#11 module is loaded into that database. For a software-only setup, this is the built-in NSS softoken. When a Hardware Security Module, or HSM, is present, this module is the communication path into the HSM.
+
+Every cryptographic request from RHCS flows into the NSS database, and the loaded library module translates it onward to the HSM.
+
+This translation path is where the overwhelming majority of HSM problems arise. The vendor's own command line utilities usually talk to the HSM directly without issue. It is routing a command through the NSS PKCS#11 library module that tends to fail. The HSM can choose what to do with a command it receives this way, and in many cases it simply rejects it. Deletion is a classic example. Keep this picture in mind whenever you troubleshoot an HSM: the problem is often the module in the middle, not the HSM or RHCS alone.
+
+Database files
+
+An NSS database consists of three primary files:
+
+The first file is cert9.db, which stores certificates and public keys.
+
+The second file is key4.db, which stores private keys, encrypted with the database password.
+
+The third file is pkcs11.txt, which contains PKCS#11 module configuration. This file is how you point the database at a different module, such as an HSM's library. It loads the module library files.
+
+Certificate and key storage
+
+Certificates and private keys are stored separately in cert9.db and key4.db respectively. Private keys are encrypted using a password set during database initialization. Each certificate has a unique nickname for identification. Keys are automatically associated with their corresponding certificates when a certificate is created from or imported to pair with a key.
+
+The NSS database is the secure, purpose-built store that Certificate System is designed to work with, which is why these command line skills matter even before you install a CA.
+
+Trust attributes
+
+NSS uses trust flags to record how a certificate may be used. The flags are expressed as three comma-separated slots representing SSL, S/MIME, and object-signing usage, also listed as JAR or XPI.
+
+Within any slot, the common attribute letters are:
+
+The letter C means Trusted CA. The certificate is trusted as a CA for that usage and may issue certificates for it.
+
+The letter T means Trusted CA for client authentication in the SSL slot.
+
+The letter P means Trusted peer and is used for direct trust relationships.
+
+The letter u, officially "user", but in practice signals that the private key is present in this database for that certificate. Because the key is present, you can act as the user of that certificate, hence the name.
+
+The flags you will see most often are "C, T, C, C" which represents a CA trusted for SSL, including client authentication, S/MIME, and object-signing.
+
+The three usage categories map to real capabilities: SSL for trusted web or TLS communication, S/MIME for email protection, and object-signing for code signing. You grant trust in exactly the categories a certificate needs.
+
+Trust flags are covered again, with full combinations and worked examples, in the Trust Store Concepts section.

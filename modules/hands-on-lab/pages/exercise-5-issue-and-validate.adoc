@@ -1,0 +1,50 @@
+= Exercise 5: Issue and Validate
+:page-transcript-src: exercise-5-issue-and-validate.txt
+:page-lab-minutes: 15
+
+. Ensure you are logged in to `pki-admin-1` as `lab-user`.
+. Sign the Exercise 3 CSR with the Lab Root CA:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *certutil -C -d ~/lab01-nssdb -c "Lab Root CA" -m 1001 -v 12 \*
+*  -i ~/lab-server.csr -o ~/lab-server-cert.pem \*
+*  -f ~/lab01-nssdb/password.txt*
+----
+. Confirm subject/issuer and verify against the Root CA PEM:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl x509 -in ~/lab-server-cert.pem -noout -subject -issuer*
+$ *openssl verify -CAfile ~/lab-root-ca.pem ~/lab-server-cert.pem*
+----
++
+[TIP]
+======
+*Checkpoint:* Issuer is `Lab Root CA`; verify prints `OK`.
+======
+. System trust fails, then succeeds after adding the lab Root CA as an anchor:
++
+[source,console,subs="verbatim,quotes"]
+----
+$ *openssl verify -CApath /etc/pki/tls/certs/ ~/lab-server-cert.pem || true*
+$ *sudo cp ~/lab-root-ca.pem /etc/pki/ca-trust/source/anchors/*
+$ *sudo update-ca-trust*
+$ *openssl verify -CApath /etc/pki/tls/certs/ ~/lab-server-cert.pem*
+----
++
+[TIP]
+======
+*Checkpoint:* The first verify fails; the second prints `OK`.
+======
+
+NOTE: Adding a training CA to system anchors affects this host's trust store. Remove the anchor file and run `sudo update-ca-trust` again to undo it when you are finished.
+
+== Verification checkpoints summary
+
+* [ ] NSS database initialized with a password file.
+* [ ] `DEFAULT:TEST-PQ` enabled; two `mldsa` orphan keys listed.
+* [ ] CSR and SAN CSR created from CKA_IDs; SAN contrast confirmed.
+* [ ] Lab Root CA created (`CTu,Cu,Cu`); import DB shows `CT,C,C`.
+* [ ] Trust modified/restored; imported CA deleted.
+* [ ] End-entity certificate issued and verified (PEM and system anchors).
