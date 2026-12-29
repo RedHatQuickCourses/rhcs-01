@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Certificate Validation :: PKI Command Line Essentials</title>
+    <link rel="prev" href="trust-store-management.html">
+    <link rel="next" href="../hands-on-lab/index.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fundamentals/index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Walkthrough</a></li>
+    <li><a href="certificate-validation.html">Certificate Validation</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="certificate-validation.txt" data-lab-minutes="15">
+<h1 class="page">Certificate Validation</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Using the CSR and Root CA created earlier, you now issue an end-entity certificate and verify it&#8201;&#8212;&#8201;first against the Root CA PEM, then against the operating-system trust store.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_verify_certificate_signatures"><a class="anchor" href="#_verify_certificate_signatures"></a>Verify certificate signatures</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Sign <code>~/server.csr</code> with the <code>Example Root CA</code> (this creates <code>~/server-cert.pem</code>):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -C -d ~/nssdb -c "Example Root CA" -m 1001 -v 12 \</strong>
+*  -i ~/server.csr -o ~/server-cert.pem \*
+*  -f ~/nssdb/password.txt*</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here <code>-C</code> signs a request, <code>-c</code> names the issuing CA, <code>-m</code> sets the serial number, and <code>-v</code> sets the validity in months.</p>
+</div>
+</li>
+<li>
+<p>Confirm the subject and issuer:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl x509 -in ~/server-cert.pem -noout -subject -issuer</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output (issuer matches Example Root CA):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">subject=C=US, ST=North Carolina, L=Raleigh, O=Red Hat Example Organization, OU=Engineering, CN=Test PQC Server
+issuer=CN=Example Root CA,ou=PKI,o=Red Hat Example Organization</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Verify the end-entity certificate against the Root CA PEM:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">~/server-cert.pem: OK</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_check_certificate_identity"><a class="anchor" href="#_check_certificate_identity"></a>Check certificate identity</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Inspect the issued certificate (algorithm and extensions). The output is long because ML-DSA keys are large, so limit it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl x509 -in ~/server-cert.pem -text -noout | head -40</strong></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_validate_against_the_trust_store"><a class="anchor" href="#_validate_against_the_trust_store"></a>Validate against the trust store</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>openssl verify</code> uses a PEM trust file or the system store&#8201;&#8212;&#8201;<em>not</em> the NSS database directly. Export from NSS (already done as <code>~/example-root-ca.pem</code>) or point at that PEM with <code>-CAfile</code>.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Successful verify with the exported Root CA:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output: <code>~/server-cert.pem: OK</code></p>
+</div>
+</li>
+<li>
+<p>Failure against the system trust store (the lab Root CA is not yet a system anchor):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl verify -CApath /etc/pki/tls/certs/ ~/server-cert.pem || true</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected: verification fails (<code>unable to get local issuer certificate</code> or similar).</p>
+</div>
+</li>
+<li>
+<p>Add the lab Root CA to the system trust anchors (requires root), then re-verify:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>sudo cp ~/example-root-ca.pem /etc/pki/ca-trust/source/anchors/</strong>
+$ <strong>sudo update-ca-trust</strong>
+$ <strong>openssl verify -CApath /etc/pki/tls/certs/ ~/server-cert.pem</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output: <code>~/server-cert.pem: OK</code></p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Adding a training CA to the system anchors affects this host&#8217;s trust store. Remove the anchor file and run <code>update-ca-trust</code> again if you need to undo it after the exercise.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshoot_validation_errors"><a class="anchor" href="#_troubleshoot_validation_errors"></a>Troubleshoot validation errors</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Common error scenarios and solutions:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Error</th>
+<th class="tableblock halign-left valign-top">Cause</th>
+<th class="tableblock halign-left valign-top">Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>unable to get local issuer certificate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing root or intermediate CA certificate.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the missing CA certificate to the trust store.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certificate has expired</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Certificate validity period has passed.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request a new certificate or extend validity (a CA operation).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>self signed certificate in certificate chain</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Root CA not trusted by the verifier you are using.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supply the Root CA PEM (<code>-CAfile</code>) or import it into the trust store with appropriate trust flags.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Worked examples for each:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console"># unable to get local issuer certificate -- find the issuer, then point verify at the Root CA PEM
+$ <strong>openssl x509 -in ~/server-cert.pem -noout -issuer</strong>
+$ <strong>openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem</strong>
+
+# certificate has expired -- check the validity dates
+$ <strong>openssl x509 -in ~/server-cert.pem -noout -dates</strong>
+
+# self signed certificate in certificate chain -- supply or import the Root CA
+$ <strong>openssl verify -CAfile ~/example-root-ca.pem ~/server-cert.pem</strong>
+$ <strong>certutil -A -d ~/nssdb-trust-import -n "Example Root CA" -t "CT,C,C" \</strong>
+*  -i ~/example-root-ca.pem -f ~/nssdb/password.txt*</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+A <code>self signed certificate in certificate chain</code> error is often caused by a chain certificate not being trusted in the correct order. Load trust from the root down to the certificate you are validating&#8201;&#8212;&#8201;recall that NSS will not recognize a subordinate CA added before its root is trusted.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="trust-store-management.html">Trust Store Management</a></span>
+  <span class="next"><a href="../hands-on-lab/index.html">Hands-on Lab</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

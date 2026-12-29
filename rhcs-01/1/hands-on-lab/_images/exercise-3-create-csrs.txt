@@ -1,0 +1,31 @@
+Exercise 3: Create CSRs
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Create a CSR from the first key. Replace the -k flag with that key's CKA_ID from Exercise 2. Run the following command on multiple lines:
+
+"certutil -R -d ~/lab01-nssdb"
+"-k REPLACE_WITH_CKA_ID"
+"-n lab-server.redhat.example.com"
+"-s CN=lab-server.redhat.example.com,OU=Training,O=Red Hat Example Organization,L=Raleigh,ST=North Carolina,C=US"
+"-o ~/lab-server.csr -f ~/lab01-nssdb/password.txt"
+
+Step 3: Display the subject by running "openssl req -in ~/lab-server.csr -noout -subject".
+
+Checkpoint: Subject matches your -s value.
+
+Step 4: Create a SAN CSR from the second key. Replace the -k flag with the other CKA_ID. Run the following command on multiple lines:
+
+"certutil -R -d ~/lab01-nssdb"
+"-k REPLACE_WITH_CKA_ID"
+"-n lab-server1.redhat.example.com"
+"-s CN=lab-server1.redhat.example.com,O=Red Hat Example Organization,C=US"
+"-o ~/lab-server-san.csr -f ~/lab01-nssdb/password.txt"
+"--extSAN dns:lab-server1.redhat.example.com,dns:lab-server1,ip:192.168.1.100"
+
+Step 5: Confirm SAN presence versus absence by running:
+
+"openssl req -in ~/lab-server.csr -text -noout | grep -A1 "Subject Alternative Name:" || true"
+"openssl req -in ~/lab-server-san.csr -text -noout | grep -A1 "Subject Alternative Name:""
+
+Checkpoint: The first command is empty. The second shows DNS and IP SAN lines.

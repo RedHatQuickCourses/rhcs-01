@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Trust Store Management :: PKI Command Line Essentials</title>
+    <link rel="prev" href="certificate-signing-request-creation.html">
+    <link rel="next" href="certificate-validation.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fundamentals/index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Walkthrough</a></li>
+    <li><a href="trust-store-management.html">Trust Store Management</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="trust-store-management.txt" data-lab-minutes="20">
+<h1 class="page">Trust Store Management</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page builds a self-signed Root CA, exports it, imports it into a second NSS database, and then manages trust on that import&#8201;&#8212;&#8201;the standard pattern for working with a trust store when a CA was created elsewhere.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_create_an_example_root_ca"><a class="anchor" href="#_create_an_example_root_ca"></a>Create an example Root CA</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before importing a trust anchor, create a self-signed Root CA and export its certificate. (Export is needed because the import <code>-A</code> command needs a PEM file; it does not create the CA.)</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Create a self-signed Root CA in <code>~/nssdb</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -S -d ~/nssdb -n "Example Root CA" \</strong>
+*  -s "CN=Example Root CA,ou=PKI,o=Red Hat Example Organization" \*
+*  -t "CT,C,C" -x -k mldsa -q ml-dsa-65 -v 120 \*
+*  -f ~/nssdb/password.txt \*
+*  --keyUsage certSigning,crlSigning \*
+*  -2*</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not pipe answers with a heredoc. Without a noise file, <code>certutil</code> prompts for keyboard entropy first; a heredoc consumes those prompts and the command fails. Complete the interactive prompts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When asked to generate a random seed, type until the progress meter is full, then press Enter.</p>
+</li>
+<li>
+<p><code>Is this a CA certificate [y/N]?</code> &#8594; enter <code>y</code></p>
+</li>
+<li>
+<p><code>Enter the path length constraint&#8230;&#8203;</code> &#8594; enter <code>-1</code></p>
+</li>
+<li>
+<p><code>Is this a critical extension [y/N]?</code> &#8594; enter <code>y</code></p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>-x</code> self-signs; <code>-t "CT,C,C"</code> sets trust at creation time; <code>-2</code> enables the Basic Constraints extension prompts shown above.
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>List certificates to confirm the new Root CA:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output (other nicknames from earlier steps may also appear):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Certificate Nickname                    Trust Attributes
+                                        SSL,S/MIME,JAR/XPI
+
+Example Root CA                         CTu,Cu,Cu</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>In trust output, <code>u</code> means this NSS database holds the private key for that certificate. A self-signed CA created with <code>-S</code> therefore shows <code>CTu,Cu,Cu</code>. Importing the same PEM with <code>-A</code> into another database (cert only, no private key) typically shows <code>CT,C,C</code> without <code>u</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Confirm the private key is bound to the certificate nickname (not orphan):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -K -d ~/nssdb -f ~/nssdb/password.txt</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output (earlier orphan keys may still appear; CKA_IDs vary):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">&lt; 0&gt; mldsa    460a34e42958917971ea7dccc24f76169cd6ad25   (orphan)
+&lt; 1&gt; mldsa    83a671ce284ae1f26078ab34b0da49fbbe72cc5b   (orphan)
+&lt; 2&gt; mldsa    873bfd21579d81112395ef55f27a2dd57c182e22   NSS Certificate DB:Example Root CA</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Export the Root CA certificate to PEM:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb -n "Example Root CA" -a &gt; ~/example-root-ca.pem</strong></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_import_ca_certificates"><a class="anchor" href="#_import_ca_certificates"></a>Import CA certificates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Demonstrate importing that PEM into a <em>separate</em> NSS database&#8201;&#8212;&#8201;the usual trust-store pattern when the CA was created elsewhere.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Create an import-target database:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>mkdir -p ~/nssdb-trust-import</strong>
+$ <strong>chmod 700 ~/nssdb-trust-import</strong>
+$ <strong>certutil -N -d ~/nssdb-trust-import -f ~/nssdb/password.txt</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Import the Root CA certificate with trust flags:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -A -d ~/nssdb-trust-import -n "Example Root CA" -t "CT,C,C" \</strong>
+*  -i ~/example-root-ca.pem -f ~/nssdb/password.txt*</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Trust flags explained (slots: SSL / S-MIME / object-signing):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>CT</code>&#8201;&#8212;&#8201;SSL: trusted CA (<code>C</code>) and trusted for client authentication (<code>T</code>).</p>
+</li>
+<li>
+<p><code>C</code>&#8201;&#8212;&#8201;S/MIME: trusted CA.</p>
+</li>
+<li>
+<p><code>C</code>&#8201;&#8212;&#8201;object-signing: trusted CA.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Subordinate CA PEMs use the same <code>-A</code> pattern. They often use trust <code>",,"</code> because trust is inherited from the trusted root, not because they are a different certificate type.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Verify the import (cert only&#8201;&#8212;&#8201;no private key in this database):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb-trust-import</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Certificate Nickname                    Trust Attributes
+                                        SSL,S/MIME,JAR/XPI
+
+Example Root CA                         CT,C,C</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Contrast with <code>~/nssdb</code>, where the same nickname shows <code>CTu,Cu,Cu</code> because that database holds the private key.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_set_trust_attributes"><a class="anchor" href="#_set_trust_attributes"></a>Set trust attributes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Use <code>certutil -M</code> on the import database (a cert-only trust anchor) so you can see flag changes clearly. Clear one trust slot, list, then restore it.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Remove object-signing trust (third slot empty):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -M -d ~/nssdb-trust-import -n "Example Root CA" -t "CT,C,"</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List and confirm the change (<code>CT,C,</code>):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb-trust-import</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Restore full CA trust in all three slots:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -M -d ~/nssdb-trust-import -n "Example Root CA" -t "CT,C,C"</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List again to confirm it is back to <code>CT,C,C</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_list_trusted_certificates"><a class="anchor" href="#_list_trusted_certificates"></a>List trusted certificates</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>List certificates in the primary database (where the Root CA was created):</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List only trusted CA certificates by filtering:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb | grep CT</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>View a specific certificate&#8217;s details:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb -n "Example Root CA"</strong></code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+When you view a certificate this way, <code>certutil</code> appends the trust-flag attributes at the end of the output&#8201;&#8212;&#8201;a different presentation from the <code>openssl x509</code> view.
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_remove_certificates"><a class="anchor" href="#_remove_certificates"></a>Remove certificates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Delete the imported <code>Example Root CA</code> from the trust-import database (the cert-only copy). The primary <code>~/nssdb</code> database still holds the CA and its private key.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Confirm the certificate is present:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb-trust-import</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Delete it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -D -d ~/nssdb-trust-import -n "Example Root CA"</strong></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>List again&#8201;&#8212;&#8201;the nickname should be gone:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -L -d ~/nssdb-trust-import</strong></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>certutil -D</code> also deletes the associated private key when that key is present in the same database. Deleting <code>Example Root CA</code> from <code>~/nssdb</code> (where trust shows <code>CTu,Cu,Cu</code>) would remove the key as well. Prefer practicing <code>-D</code> on the import database, as shown above.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="certificate-signing-request-creation.html">Certificate Signing Request Creation</a></span>
+  <span class="next"><a href="certificate-validation.html">Certificate Validation</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

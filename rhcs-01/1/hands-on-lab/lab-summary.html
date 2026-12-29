@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab Summary :: PKI Command Line Essentials</title>
+    <link rel="prev" href="exercise-5-issue-and-validate.html">
+    <link rel="next" href="../appendix/appendix.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fundamentals/index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Hands-on Lab</a></li>
+    <li><a href="lab-summary.html">Lab Summary</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="lab-summary.txt">
+<h1 class="page">Lab Summary</h1>
+<div class="sect1">
+<h2 id="_skills_practiced"><a class="anchor" href="#_skills_practiced"></a>Skills practiced</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>NSS database creation and password-file initialization.</p>
+</li>
+<li>
+<p>System crypto policy enablement for PQC.</p>
+</li>
+<li>
+<p>PQC key generation (ML-DSA-65) without <code>-n</code> on <code>-G</code>.</p>
+</li>
+<li>
+<p>CSR creation from an existing key CKA_ID (including SAN).</p>
+</li>
+<li>
+<p>Trust store create / import / modify / delete.</p>
+</li>
+<li>
+<p>Certificate issuance and OpenSSL verification (PEM and system trust).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_takeaways"><a class="anchor" href="#_key_takeaways"></a>Key takeaways</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Use <code>-k mldsa -q ml-dsa-65</code> for key generation; use the CKA_ID with <code>-k</code> on <code>-R</code>.</p>
+</li>
+<li>
+<p><code>u</code> in the trust flags means the private key is in that NSS database.</p>
+</li>
+<li>
+<p><code>openssl verify -CAfile</code> is independent of the NSS database&#8201;&#8212;&#8201;it uses a PEM or the system store.</p>
+</li>
+<li>
+<p>System verification requires the CA in <code>/etc/pki/ca-trust/source/anchors/</code> followed by <code>update-ca-trust</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_next_steps"><a class="anchor" href="#_next_steps"></a>Next steps</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Module 2: Directory Server certificates.</p>
+</li>
+<li>
+<p>Module 3: RHCS CA installation.</p>
+</li>
+<li>
+<p>Modules 4-5: Web UI and <code>pki</code> client certificate operations.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a></span>
+  <span class="next"><a href="../appendix/appendix.html">Appendix</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

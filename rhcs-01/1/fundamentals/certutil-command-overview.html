@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>certutil Command Overview :: PKI Command Line Essentials</title>
+    <link rel="prev" href="nss-database-architecture.html">
+    <link rel="next" href="pqc-algorithm-support.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Fundamentals</a></li>
+    <li><a href="certutil-command-overview.html">certutil Command Overview</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="certutil-command-overview.txt">
+<h1 class="page">certutil Command Overview</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>certutil</code> is your entry point into the NSS database&#8201;&#8212;&#8201;the primary command-line tool for every database operation you perform in this module. It is provided by the <code>nss-tools</code> package.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_certutil_command_grammar"><a class="anchor" href="#_the_certutil_command_grammar"></a>The certutil command grammar</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>certutil</code> follows a consistent two-part grammar that makes commands easy to read once you know the pattern:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An <strong>uppercase letter</strong> is the primary command&#8201;&#8212;&#8201;and there is only ever <strong>one</strong> per invocation. For example <code>-N</code> (new database), <code>-L</code> (list), <code>-K</code> (list keys), <code>-G</code> (generate key).</p>
+</li>
+<li>
+<p><strong>Lowercase letters</strong> are options that modify or supply values to that primary command.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The same letter can appear in both cases with different meanings. For example, with the primary command <code>-K</code> (list keys), a lowercase <code>-k</code> selects a specific key <em>type</em>. Reading a command, first find the single uppercase letter to know what it does, then read the lowercase options to know the specifics.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_common_certutil_operations"><a class="anchor" href="#_common_certutil_operations"></a>Common certutil operations</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operation</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Database initialization</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create a new NSS database with a password (<code>-N</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Key generation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate RSA, EC, or PQC key pairs (<code>-G</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CSR generation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create certificate signing requests (<code>-R</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Certificate management</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Import, export, list, and delete certificates (<code>-A</code>, <code>-L</code>, <code>-D</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trust store operations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add, remove, and modify trusted CA certificates (<code>-A</code>, <code>-M</code>, <code>-D</code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_database_initialization"><a class="anchor" href="#_database_initialization"></a>Database initialization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Initialize a new NSS database in a directory with <code>-N</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -N -d /path/to/db</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This prompts for a password that will be used to encrypt private keys. The uppercase <code>N</code> is the standard way to build a new database.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_generation_options"><a class="anchor" href="#_key_generation_options"></a>Key generation options</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Generate different key types with <code>-G</code>. The key type is set with <code>-k</code>; RSA uses <code>-g</code> for key size, while elliptic-curve and PQC algorithms use <code>-q</code> for the curve/parameter set:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console"># RSA key (traditional) -- size via -g (2048, 3072, 4096)
+$ <strong>certutil -G -d /path/to/db -k rsa -g 2048</strong>
+
+# EC key (elliptic curve) -- curve via -q (e.g. secp256r1, nistp384)
+$ <strong>certutil -G -d /path/to/db -k ec -q secp256r1</strong>
+
+# ML-DSA key (PQC) -- parameter set via -q (ml-dsa-44/65/87)
+$ <strong>certutil -G -d /path/to/db -k mldsa -q ml-dsa-65</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>PQC key generation is covered in depth in <a href="pqc-algorithm-support.html" class="xref page">PQC Algorithm Support</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_certificate_management"><a class="anchor" href="#_certificate_management"></a>Certificate management</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console"># List all certificates
+$ <strong>certutil -L -d /path/to/db</strong>
+
+# View a specific certificate by nickname
+$ <strong>certutil -L -d /path/to/db -n "nickname"</strong>
+
+# Import/add a certificate (requires input file, trust flags, nickname)
+$ <strong>certutil -A -d /path/to/db -n "nickname" -t "trust-flags" -i cert.pem</strong>
+
+# Delete a certificate
+$ <strong>certutil -D -d /path/to/db -n "nickname"</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A few practical notes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Nicknames that contain spaces must be quoted, for example <code>"Example Root CA"</code>. Many practitioners use underscores in nicknames to avoid quoting on the command line.</p>
+</li>
+<li>
+<p>For a certificate on an HSM token, the nickname is prefixed with the token name and a colon, for example <code>Entrust:MyCert</code>, and you specify the token with <code>-h</code>.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>There are two deletion commands, and the difference matters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>-D</code> deletes the <strong>certificate</strong> only.</p>
+</li>
+<li>
+<p><code>-F</code> deletes the <strong>certificate and its key</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Know exactly which you intend. A good habit is to treat certificate deletion and key deletion as two deliberate, separate actions. On an HSM, remember that <code>certutil -D</code> is sent through the PKCS#11 library module, and the HSM may refuse to honor it.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_trust_store_operations"><a class="anchor" href="#_trust_store_operations"></a>Trust store operations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Managing trusted CA certificates uses the same primary commands plus trust flags (<code>-t</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console"># Add a trusted CA
+$ <strong>certutil -A -d /path/to/db -n "CA Cert" -t "CT,C,C" -i ca.pem</strong>
+
+# List only trusted CAs (filter for the CA flag)
+$ <strong>certutil -L -d /path/to/db | grep CT</strong>
+
+# Modify the trust attributes of an existing certificate
+$ <strong>certutil -M -d /path/to/db -n "CA Cert" -t "CT,C,"</strong>
+
+# Remove a trusted CA
+$ <strong>certutil -D -d /path/to/db -n "CA Cert"</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>-M</code> (modify) command is how you change trust flags after import&#8201;&#8212;&#8201;you supply the new flags with <code>-t</code>. Trust flags and their meanings are detailed in <a href="trust-store-concepts.html" class="xref page">Trust Store Concepts</a>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="nss-database-architecture.html">NSS Database Architecture</a></span>
+  <span class="next"><a href="pqc-algorithm-support.html">PQC Algorithm Support</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

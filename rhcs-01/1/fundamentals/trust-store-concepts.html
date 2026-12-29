@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Trust Store Concepts :: PKI Command Line Essentials</title>
+    <link rel="prev" href="pqc-algorithm-support.html">
+    <link rel="next" href="../walkthrough/index.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Fundamentals</a></li>
+    <li><a href="trust-store-concepts.html">Trust Store Concepts</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="trust-store-concepts.txt">
+<h1 class="page">Trust Store Concepts</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Understanding trust stores is essential for certificate validation. A recurring source of real-world certificate problems is simply not knowing <em>which</em> trust store a given application uses&#8201;&#8212;&#8201;because there is rarely just one.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_system_wide_trust_stores"><a class="anchor" href="#_system_wide_trust_stores"></a>System-wide trust stores</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Linux systems maintain a trust store for system-wide certificate validation:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/etc/pki/ca-trust/source/anchors/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User-managed trust anchors. Drop CA certificates you want trusted at the OS level here.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/etc/pki/tls/certs/ca-bundle.crt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System-wide CA bundle, generated from the trust sources.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/etc/pki/tls/certs/ca-bundle.trust.crt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Extended trust bundle with additional metadata.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>After adding a certificate to the anchors directory, regenerate the bundles with:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>sudo update-ca-trust</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The anchors directory is effectively the drop-point for certificates you want trusted system-wide; <code>update-ca-trust</code> rebuilds the two bundles that applications actually validate against.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_application_specific_trust_stores"><a class="anchor" href="#_application_specific_trust_stores"></a>Application-specific trust stores</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many applications maintain their <strong>own</strong> trust stores and do not consult the OS trust store at all:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>NSS databases</strong>&#8201;&#8212;&#8201;used by RHCS, Firefox, Thunderbird, and others.</p>
+</li>
+<li>
+<p><strong>Java keystores (JKS, PKCS#12)</strong>&#8201;&#8212;&#8201;used by many Java applications, including Keycloak. Access is typically via the <code>keytool</code> command at the OS level, which is a separate mechanism this module does not cover.</p>
+</li>
+<li>
+<p><strong>OpenSSL custom stores</strong>&#8201;&#8212;&#8201;a PKCS#7 bundle or a concatenation of certificates in a single file. By default, <code>openssl</code> commands use the system-wide store; they only need separate management when you deliberately point them at a custom store (<code>-CAfile</code>, <code>-CApath</code>, and similar).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not assume an application honors the OS trust store. Red Hat Satellite, for example, historically did not use the OS trust store by default&#8201;&#8212;&#8201;a certificate trusted system-wide was still not trusted by Satellite until loaded into Satellite&#8217;s own store (a fallback to the OS store was added later for specific scenarios). Certificate System itself uses only its own NSS database, and Directory Server uses only its own <code>certutil</code> database. The practical rule: learn which trust store your specific application uses, because renewing or adding a certificate means updating the <em>right</em> store.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For Certificate System work, the toolset is pleasantly narrow: NSS database + <code>certutil</code> + <code>openssl</code>, plus some PKCS#12 commands when exporting certificates between databases.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_trust_flags_c_t_p"><a class="anchor" href="#_trust_flags_c_t_p"></a>Trust flags (C, T, P)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>NSS trust flags determine how a certificate is used. They occupy three comma-separated slots&#8201;&#8212;&#8201;<strong>SSL</strong>, <strong>S/MIME</strong>, and <strong>object-signing</strong>&#8201;&#8212;&#8201;and within a slot the letters mean:</p>
+</div>
+<div class="paragraph">
+<p><strong>C&#8201;&#8212;&#8201;Trusted CA:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The certificate is trusted as a CA for that slot.</p>
+</li>
+<li>
+<p>Required for importing a CA that should issue trusted certificates.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>T&#8201;&#8212;&#8201;Client authentication (SSL slot):</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Trusted for SSL/TLS client authentication.</p>
+</li>
+<li>
+<p>Often combined with <code>C</code> for a CA trusted for both server and client TLS.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>P&#8201;&#8212;&#8201;Peer trust:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The certificate is a trusted peer.</p>
+</li>
+<li>
+<p>Used for direct trust relationships.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Common trust-flag combinations:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Flags</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CT,C,C</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted CA for SSL (C+T), S/MIME &#169;, and object-signing &#169;.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>C,,</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted CA for SSL only (not also marked for client auth).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P,,</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted peer certificate.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>u,u,u</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User certificate (private key present in this database; not trusted as a CA).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>,,</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No explicit trust.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+You will often see a subordinate CA imported with empty trust (<code>,,</code>) when the root above it is already trusted&#8201;&#8212;&#8201;trust is inherited from the trusted root, so the subordinate does not need its own trust flags. You will see this behavior directly in the Walkthrough.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_certificate_validation_chains"><a class="anchor" href="#_certificate_validation_chains"></a>Certificate validation chains</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Certificate validation follows a chain of trust from the certificate under validation up to a trusted root. Three roles appear in any chain:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>End-entity certificate</strong>&#8201;&#8212;&#8201;the certificate being validated (not a CA).</p>
+</li>
+<li>
+<p><strong>Subordinate CA certificate(s)</strong>&#8201;&#8212;&#8201;one or more CA certificates between the end-entity and the root; each is signed by a higher CA.</p>
+</li>
+<li>
+<p><strong>Root CA certificate</strong>&#8201;&#8212;&#8201;a self-signed trust anchor.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>A <strong>subordinate CA</strong> is any CA signed by a root (or by another subordinate)&#8201;&#8212;&#8201;it does not matter whether the chain is one level deep or five. <strong>Intermediate CA</strong> is a common, descriptive term for a subordinate that sits between other CAs in a longer chain (for example root &#8594; subordinate 1 &#8594; subordinate 2 &#8594; end-entity, where subordinate 1 is often called the intermediate). Both remain subordinate CAs; "intermediate" describes position, not a separate certificate type.</p>
+</div>
+<div class="sect2">
+<h3 id="_validation_process"><a class="anchor" href="#_validation_process"></a>Validation process</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Verify the end-entity certificate signature using the issuer&#8217;s public key.</p>
+</li>
+<li>
+<p>Verify the issuer certificate signature using <em>its</em> issuer&#8217;s public key.</p>
+</li>
+<li>
+<p>Continue until reaching a trusted root CA.</p>
+</li>
+<li>
+<p>Verify all certificates are within their validity period.</p>
+</li>
+<li>
+<p>Check for revocation (CRL or OCSP).</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_common_validation_errors"><a class="anchor" href="#_common_validation_errors"></a>Common validation errors</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Untrusted root CA (root not in the trust store).</p>
+</li>
+<li>
+<p>Expired certificate.</p>
+</li>
+<li>
+<p>Broken chain (a missing subordinate CA certificate).</p>
+</li>
+<li>
+<p>Signature verification failure.</p>
+</li>
+<li>
+<p>Certificate revoked.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Chain length is a real-world constraint, not just theory.</strong> Most applications validate only two levels reliably&#8201;&#8212;&#8201;the root and a single issuing CA. Once a third tier is introduced, many applications (routers performing deep inspection are a frequent offender) fail to traverse the full chain. Three tiers is already problematic for many things; adding another subordinate makes it worse.</p>
+</div>
+<div class="paragraph">
+<p>This is also why <strong>bridged CAs</strong>&#8201;&#8212;&#8201;where an internal chain is bridged off a shared public root to shorten the inspection path&#8201;&#8212;&#8201;are strongly discouraged: because the internal and external chains share a root CA, systems that do not completely separate the two infrastructures end up trying to traverse the wrong chain. Be aware the concept exists, but avoid recommending it.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<details>
+<summary class="title">Deep dive: a PQC trust-chain traversal bug</summary>
+<div class="content">
+<div class="paragraph">
+<p>During ML-DSA testing, a trust chain built specifically for ML-DSA support failed to validate in both Firefox and an internal application when the chain had more than one level. The combined size of the ML-DSA certificates exceeded what the validation code could hold while traversing back from issuing CA to intermediate to root, and it raised an algorithm exception.</p>
+</div>
+<div class="paragraph">
+<p>The root cause was that the traversal logic did not properly walk the directory structure&#8201;&#8212;&#8201;with RSA the smaller combined size happened to fit, masking the bug. Once the traversal was fixed, the larger ML-DSA sizes were no longer a problem. The lesson: large PQC certificates expose chain-handling weaknesses that smaller classical certificates hid.</p>
+</div>
+</div>
+</details>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<strong>NSS import ordering matters.</strong> If you try to add a subordinate CA before its root is trusted in the database, NSS will not recognize it. Import the root CA first; adding the subordinate afterward is then almost automatic, because NSS sees that you already trust the root.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="pqc-algorithm-support.html">PQC Algorithm Support</a></span>
+  <span class="next"><a href="../walkthrough/index.html">Walkthrough</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

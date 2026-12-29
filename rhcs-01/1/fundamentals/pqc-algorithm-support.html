@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PQC Algorithm Support :: PKI Command Line Essentials</title>
+    <link rel="prev" href="certutil-command-overview.html">
+    <link rel="next" href="trust-store-concepts.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Fundamentals</a></li>
+    <li><a href="pqc-algorithm-support.html">PQC Algorithm Support</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="pqc-algorithm-support.txt">
+<h1 class="page">PQC Algorithm Support</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>RHCS 11 includes support for Post-Quantum Cryptography (PQC) algorithms to prepare for the threat that large-scale quantum computers pose to classical public-key cryptography. This course focuses on the ML-DSA signature algorithm.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_ml_dsa_module_lattice_digital_signature_algorithm"><a class="anchor" href="#_ml_dsa_module_lattice_digital_signature_algorithm"></a>ML-DSA (Module-Lattice Digital Signature Algorithm)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ML-DSA is a quantum-resistant signature algorithm standardized by NIST as <strong>FIPS 204</strong>. The name decodes directly: <strong>ML</strong> = Module-Lattice and <strong>DSA</strong> = Digital Signature Algorithm. Its security rests on lattice mathematics rather than the integer-factorization or discrete-log problems that RSA and EC rely on, and that lattice basis is what makes it resistant to quantum attack. ML-DSA derives from the CRYSTALS-Dilithium submission to the NIST PQC process.</p>
+</div>
+<div class="paragraph">
+<p>Key features:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Based on lattice cryptography (quantum-resistant).</p>
+</li>
+<li>
+<p>Three parameter sets: ML-DSA-44, ML-DSA-65, and ML-DSA-87.</p>
+</li>
+<li>
+<p>Larger key and signature sizes compared to RSA/EC.</p>
+</li>
+<li>
+<p>Longer signature and certificate-handling times than RSA/EC, driven largely by those larger sizes.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_pqc_key_types_in_rhcs_11"><a class="anchor" href="#_pqc_key_types_in_rhcs_11"></a>PQC key types in RHCS 11</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each ML-DSA parameter set maps to a NIST security level:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Algorithm</th>
+<th class="tableblock halign-left valign-top">certutil flags</th>
+<th class="tableblock halign-left valign-top">Security level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-44</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-k mldsa -q ml-dsa-44</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Level 2 (128-bit equivalent)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-65</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-k mldsa -q ml-dsa-65</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Level 3 (192-bit equivalent)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>-k mldsa -q ml-dsa-87</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Level 5 (256-bit equivalent)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+NIST security categories and their classical-strength equivalents follow FIPS 204. See <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">NIST FIPS 204</a>.
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Recommendation:</strong> Use <strong>ML-DSA-65</strong> as the course default (it is the RHCS 11 default). Reserve ML-DSA-87 for challenge work or advanced, long-lived scenarios that justify the largest sizes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_algorithm_identifiers"><a class="anchor" href="#_algorithm_identifiers"></a>Algorithm identifiers</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>When generating PQC keys, <code>certutil</code> uses <code>-k mldsa</code> together with a parameter set passed via <code>-q</code> (for example <code>ml-dsa-65</code>). Note that it is a separate parameter set value, not a combined token like <code>mldsa65</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console"># Generate ML-DSA-65 key pair (course default)
+$ <strong>certutil -G -d /path/to/db -k mldsa -q ml-dsa-65</strong>
+
+# Generate ML-DSA-87 key pair (challenge / advanced only)
+$ <strong>certutil -G -d /path/to/db -k mldsa -q ml-dsa-87</strong>
+
+# Generate ML-DSA-44 key pair (minimum)
+$ <strong>certutil -G -d /path/to/db -k mldsa -q ml-dsa-44</strong></code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_key_size_considerations"><a class="anchor" href="#_key_size_considerations"></a>Key size considerations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>PQC keys and signatures are dramatically larger than traditional algorithms:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Algorithm</th>
+<th class="tableblock halign-left valign-top">Public key size</th>
+<th class="tableblock halign-left valign-top">Signature size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RSA-2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256 bytes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256 bytes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ECDSA P-256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">65 bytes (uncompressed)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64 bytes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-DSA-87</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2592 bytes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4627 bytes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The impact of these sizes is felt across the system:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Larger certificate files.</p>
+</li>
+<li>
+<p>Increased network bandwidth for certificate transmission.</p>
+</li>
+<li>
+<p>More storage required for certificate databases, and larger individual database transactions.</p>
+</li>
+<li>
+<p>Longer processing times for signature operations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>By default, a PQC certificate is roughly 10 to 20 times the size of a classical certificate. At scale this overhead needs real performance evaluation&#8201;&#8212;&#8201;it is not something existing sizing assumptions account for.</p>
+</div>
+<details>
+<summary class="title">Deep dive: CPU microarchitecture and PQC performance</summary>
+<div class="content">
+<div class="paragraph">
+<p>Lattice mathematics benefits from wide SIMD instructions (the AVX-512 family). RHEL recognizes CPU instruction sets as microarchitecture levels; the <strong>v4</strong> level includes the AVX-512 flags that process lattice math fastest. RHEL 10 can leverage both v3 and v4.</p>
+</div>
+<div class="paragraph">
+<p>PQC does not <em>require</em> v4 to work&#8201;&#8212;&#8201;it simply runs the lattice math faster when v4 is available. Realizing that speedup needs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A CPU that exposes the relevant instructions (roughly a 2022-or-newer processor), and</p>
+</li>
+<li>
+<p>A kernel able to access those CPU calls (RHEL 9.6+ for the RHEL 9 line, or RHEL 10+).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Without v4, ML-DSA still functions; it just processes more slowly, which matters most at scale.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fips_mode_status"><a class="anchor" href="#_fips_mode_status"></a>FIPS mode status</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ML-DSA is standardized under FIPS 204, but at the time of this course the FIPS validation for these algorithms has not been finalized&#8201;&#8212;&#8201;the standards were only recently submitted to NIST for formal review. As a result you cannot yet use ML-DSA in FIPS mode.</p>
+</div>
+<div class="paragraph">
+<p>Instead, this module enables PQC through a <strong>preview crypto subpolicy</strong> (<code>DEFAULT:TEST-PQ</code>). The next section covers trust stores; the mechanics of enabling the crypto policy are demonstrated in <a href="../walkthrough/pqc-key-generation.html" class="xref page">PQC Key Generation</a>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="certutil-command-overview.html">certutil Command Overview</a></span>
+  <span class="next"><a href="trust-store-concepts.html">Trust Store Concepts</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

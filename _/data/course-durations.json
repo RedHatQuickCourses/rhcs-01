@@ -1,81 +1,111 @@
 {
-  "totalSeconds": 4009,
-  "pageCount": 15,
+  "totalSeconds": 9905,
+  "pageCount": 21,
   "pages": [
     {
       "module": "ROOT",
       "page": "index.adoc",
-      "seconds": 26
+      "seconds": 71
     },
     {
       "module": "LABENV",
       "page": "index.adoc",
-      "seconds": 4
+      "seconds": 60
     },
     {
-      "module": "chapter1",
+      "module": "fundamentals",
       "page": "index.adoc",
-      "seconds": 9
+      "seconds": 61
     },
     {
-      "module": "chapter1",
-      "page": "section1.adoc",
-      "seconds": 3009
+      "module": "fundamentals",
+      "page": "nss-database-architecture.adoc",
+      "seconds": 135
     },
     {
-      "module": "chapter1",
-      "page": "section2.adoc",
-      "seconds": 9
+      "module": "fundamentals",
+      "page": "certutil-command-overview.adoc",
+      "seconds": 95
     },
     {
-      "module": "chapter1",
-      "page": "section3.adoc",
-      "seconds": 9
+      "module": "fundamentals",
+      "page": "pqc-algorithm-support.adoc",
+      "seconds": 172
     },
     {
-      "module": "chapter1",
-      "page": "tabs-demo.adoc",
+      "module": "fundamentals",
+      "page": "trust-store-concepts.adoc",
+      "seconds": 200
+    },
+    {
+      "module": "walkthrough",
+      "page": "index.adoc",
+      "seconds": 46
+    },
+    {
+      "module": "walkthrough",
+      "page": "nss-database-setup.adoc",
+      "seconds": 653
+    },
+    {
+      "module": "walkthrough",
+      "page": "pqc-key-generation.adoc",
+      "seconds": 656
+    },
+    {
+      "module": "walkthrough",
+      "page": "certificate-signing-request-creation.adoc",
+      "seconds": 967
+    },
+    {
+      "module": "walkthrough",
+      "page": "trust-store-management.adoc",
+      "seconds": 1309
+    },
+    {
+      "module": "walkthrough",
+      "page": "certificate-validation.adoc",
+      "seconds": 958
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "index.adoc",
+      "seconds": 44
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "exercise-1-create-nss-database.adoc",
+      "seconds": 620
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.adoc",
+      "seconds": 606
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "exercise-3-create-csrs.adoc",
+      "seconds": 914
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "exercise-4-trust-store.adoc",
+      "seconds": 1223
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "exercise-5-issue-and-validate.adoc",
+      "seconds": 928
+    },
+    {
+      "module": "hands-on-lab",
+      "page": "lab-summary.adoc",
       "seconds": 20
-    },
-    {
-      "module": "chapter1",
-      "page": "collapsible-demo.adoc",
-      "seconds": 36
-    },
-    {
-      "module": "chapter1",
-      "page": "images.adoc",
-      "seconds": 841
-    },
-    {
-      "module": "chapter2",
-      "page": "index.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter2",
-      "page": "section1.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "index.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "section1.adoc",
-      "seconds": 9
-    },
-    {
-      "module": "chapter3",
-      "page": "section2.adoc",
-      "seconds": 9
     },
     {
       "module": "appendix",
       "page": "appendix.adoc",
-      "seconds": 1
+      "seconds": 167
     }
   ]
 }

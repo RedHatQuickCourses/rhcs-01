@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NSS Database Architecture :: PKI Command Line Essentials</title>
+    <link rel="prev" href="index.html">
+    <link rel="next" href="certutil-command-overview.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Fundamentals</a></li>
+    <li><a href="nss-database-architecture.html">NSS Database Architecture</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="nss-database-architecture.txt">
+<h1 class="page">NSS Database Architecture</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Network Security Services (NSS) is Mozilla&#8217;s cryptographic library. Red Hat Certificate System (RHCS)&#8201;&#8212;&#8201;and many other applications, including Firefox and Thunderbird&#8201;&#8212;&#8201;use NSS for certificate and key storage. Understanding the NSS database is foundational: at its core, RHCS <strong>is</strong> an application that talks to an NSS database.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_rhcs_uses_nss"><a class="anchor" href="#_how_rhcs_uses_nss"></a>How RHCS uses NSS</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Picture the layers on a certificate system host:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <strong>RHCS application</strong> runs on the system.</p>
+</li>
+<li>
+<p>It communicates with an <strong>NSS database</strong> to store and retrieve keys.</p>
+</li>
+<li>
+<p>A <strong>PKCS#11 module</strong> is loaded into that database. For a software-only setup this is the built-in NSS softoken; when a <strong>Hardware Security Module (HSM)</strong> is present, this module is the communication path into the HSM.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Every cryptographic request from RHCS flows into the NSS database, and the loaded library module translates it onward to the HSM.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This translation path is where the overwhelming majority of HSM problems arise. The vendor&#8217;s own command-line utilities usually talk to the HSM directly without issue&#8201;&#8212;&#8201;it is routing a command <em>through</em> the NSS PKCS#11 library module that tends to fail. The HSM can choose what to do with a command it receives this way, and in many cases it simply rejects it (deletion is a classic example). Keep this picture in mind whenever you troubleshoot an HSM: the problem is often the module in the middle, not the HSM or RHCS alone.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_database_files"><a class="anchor" href="#_database_files"></a>Database files</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>An NSS database consists of three primary files:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">File</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cert9.db</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores certificates and public keys.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>key4.db</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores private keys, encrypted with the database password.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pkcs11.txt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PKCS#11 module configuration. This file is how you point the database at a different module, such as an HSM&#8217;s library&#8201;&#8212;&#8201;it loads the module library files.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_certificate_and_key_storage"><a class="anchor" href="#_certificate_and_key_storage"></a>Certificate and key storage</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Certificates and private keys are stored separately (in <code>cert9.db</code> and <code>key4.db</code> respectively).</p>
+</li>
+<li>
+<p>Private keys are encrypted using a password set during database initialization.</p>
+</li>
+<li>
+<p>Each certificate has a unique <strong>nickname</strong> for identification.</p>
+</li>
+<li>
+<p>Keys are automatically associated with their corresponding certificates when a certificate is created from, or imported to pair with, a key.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The NSS database is the secure, purpose-built store that Certificate System is designed to work with&#8201;&#8212;&#8201;which is why these command-line skills matter even before you install a CA.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_trust_attributes"><a class="anchor" href="#_trust_attributes"></a>Trust attributes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>NSS uses <strong>trust flags</strong> to record how a certificate may be used. The flags are expressed as three comma-separated slots:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre><strong>SSL</strong> , <strong>S/MIME</strong> , <strong>object-signing (JAR/XPI)</strong></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Within any slot, the common attribute letters are:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Flag</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>C</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted CA&#8201;&#8212;&#8201;the certificate is trusted as a CA for that usage and may issue certificates for it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>T</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted CA for client authentication (SSL slot).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>P</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trusted peer&#8201;&#8212;&#8201;used for direct trust relationships.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>u</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User certificate. Officially "user", but in practice it signals that the <strong>private key is present in this database</strong> for that certificate. Because the key is present, you can act as the user of that certificate&#8201;&#8212;&#8201;hence the name.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The flags you will see most often are <code>CT,C,C</code>&#8201;&#8212;&#8201;a CA trusted for SSL (including client auth), S/MIME, and object-signing.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The three usage categories map to real capabilities: <strong>SSL</strong> (trusted for web/TLS), <strong>S/MIME</strong> (email protection), and <strong>object-signing</strong> (code signing, listed as <code>JAR/XPI</code>). You grant trust in exactly the categories a certificate needs.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Trust flags are covered again, with full combinations and worked examples, in <a href="trust-store-concepts.html" class="xref page">Trust Store Concepts</a>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="index.html">Fundamentals</a></span>
+  <span class="next"><a href="certutil-command-overview.html">certutil Command Overview</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Certificate Signing Request Creation :: PKI Command Line Essentials</title>
+    <link rel="prev" href="pqc-key-generation.html">
+    <link rel="next" href="trust-store-management.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fundamentals/index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendix/appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="index.html">Walkthrough</a></li>
+    <li><a href="certificate-signing-request-creation.html">Certificate Signing Request Creation</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="certificate-signing-request-creation.txt" data-lab-minutes="15">
+<h1 class="page">Certificate Signing Request Creation</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A certificate signing request (CSR) packages a public key and a subject identity for a CA to sign. Here you create CSRs that reuse the ML-DSA keys generated earlier, referencing each key by its CKA_ID.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_create_a_csr_with_a_pqc_key"><a class="anchor" href="#_create_a_csr_with_a_pqc_key"></a>Create a CSR with a PQC key</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Create a CSR that reuses an existing private key. List keys with <code>-K</code>, then pass that key&#8217;s CKA_ID to <code>-k</code> on the <code>-R</code> (request) command.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Do not use <code>-k mldsa</code> / <code>-q</code> here&#8201;&#8212;&#8201;those flags generate a <em>new</em> key. On <code>-R</code>, <code>-k</code> takes the hex CKA_ID of an <em>existing</em> key.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>List the private keys and note the CKA_ID (hex) of the key to use:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -K -d ~/nssdb -f ~/nssdb/password.txt</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example listing:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">&lt; 0&gt; mldsa    cd119c8066fcc626cb4f202b69a7bced985ff87f   (orphan)
+&lt; 1&gt; mldsa    54ba3b868a7b6af38de322422fba56f019212b67   (orphan)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For key <code>&lt; 0&gt;</code>, the <code>-k</code> value is the hex CKA_ID (<code>cd119c8066fcc626cb4f202b69a7bced985ff87f</code> in this example). Use the ID from <em>your</em> listing.</p>
+</div>
+</li>
+<li>
+<p>Generate the CSR with a full subject DN and that existing key:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -R -d ~/nssdb \</strong>
+*  -k cd119c8066fcc626cb4f202b69a7bced985ff87f \*
+*  -n "Test PQC Server" \*
+*  -s "CN=Test PQC Server,OU=Engineering,O=Red Hat Example Organization,L=Raleigh,ST=North Carolina,C=US" \*
+*  -o ~/server.csr -f ~/nssdb/password.txt*</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace the <code>-k</code> value with your chosen CKA_ID. <code>-n</code> sets the certificate nickname for this request (it is not used on bare key generation with <code>-G</code>).</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_add_subject_alternative_names"><a class="anchor" href="#_add_subject_alternative_names"></a>Add Subject Alternative Names</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For certificates that require SAN (for example server certificates), use another existing key and add the <code>--extSAN</code> option.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Generate a second CSR with SAN entries:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>certutil -R -d ~/nssdb \</strong>
+*  -k 54ba3b868a7b6af38de322422fba56f019212b67 \*
+*  -n "server1.redhat.example.com" \*
+*  -s "CN=server1.redhat.example.com,O=Red Hat Example Organization,C=US" \*
+*  -o ~/server-san.csr -f ~/nssdb/password.txt \*
+*  --extSAN "dns:server1.redhat.example.com,dns:server1,ip:192.168.1.100"*</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Replace <code>-k</code> with a CKA_ID from your <code>certutil -K</code> output.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<code>--extSAN</code> is one of the easiest ways to add Subject Alternative Names&#8201;&#8212;&#8201;a single string with <code>dns:</code>, <code>ip:</code>, and similar prefixes. Other mechanisms (such as <code>-8</code>) also exist.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_verify_csr_contents"><a class="anchor" href="#_verify_csr_contents"></a>Verify CSR contents</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This is where you move from <code>certutil</code> to <code>openssl</code> for inspection.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Ensure you are logged in to <code>pki-admin-1</code> as <code>lab-user</code>.</p>
+</li>
+<li>
+<p>Display the CSR subject:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl req -in ~/server.csr -noout -subject</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">subject=C=US, ST=North Carolina, L=Raleigh, O=Red Hat Example Organization, OU=Engineering, CN=Test PQC Server</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>View the CSR in text format:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl req -in ~/server.csr -text -noout</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected sections (note the ML-DSA public-key algorithm&#8201;&#8212;&#8201;the key material scrolls extensively because PQC keys are large):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: C = US, ST = North Carolina, L = Raleigh, O = Red Hat Example Organization, OU = Engineering, CN = Test PQC Server
+        Subject Public Key Info:
+            Public Key Algorithm: ML-DSA-65</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Confirm <code>~/server.csr</code> has <em>no</em> Subject Alternative Name extension:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl req -in ~/server.csr -text -noout | grep -A1 "Subject Alternative Name:" || true</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected: no SAN lines (empty grep result).</p>
+</div>
+</li>
+<li>
+<p>Confirm <code>~/server-san.csr</code> <em>includes</em> SAN:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl req -in ~/server-san.csr -text -noout | grep -A1 "Subject Alternative Name:"</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expected output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">            X509v3 Subject Alternative Name:
+                DNS:server1.redhat.example.com, DNS:server1, IP Address:192.168.1.100</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<details>
+<summary class="title">Tip: controlling subject output format</summary>
+<div class="content">
+<div class="paragraph">
+<p><code>openssl</code> can print the subject in RFC 2253 order (reversed, CN first, no spaces between components) with <code>-nameopt RFC2253</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-console hljs" data-lang="console">$ <strong>openssl req -in ~/server.csr -noout -subject -nameopt RFC2253</strong></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This is handy when a downstream tool expects a particular DN string format.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="pqc-key-generation.html">PQC Key Generation</a></span>
+  <span class="next"><a href="trust-store-management.html">Trust Store Management</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+Appendix
+
+Command Reference
+
+certutil quick reference
+
+Here's a quick reference for the most commonly used certutil commands:
+
+The command "certutil -N -d" followed by a database path is used to initialize a new NSS database.
+
+"certutil -L -d" followed by a database path lists certificates.
+
+"certutil -K -d" followed by a database path lists private keys.
+
+"certutil -G -d" followed by a database path, "-k" for the key type, and optional "-q" for parameters, generates a key pair.
+
+"certutil -R -d" followed by a database path, "-k" for the certificate key authority ID, "-n" for the nickname, and "-s" for the subject, creates a CSR from an existing key.
+
+"certutil -A -d" followed by a database path, "-n" for the nickname, "-t" for the trust attributes, and "-i" for the input file, adds or imports a certificate.
+
+"certutil -D -d" followed by a database path and "-n" for the nickname, deletes a certificate and its key if present in the same database.
+
+"certutil -M -d" followed by a database path, "-n" for the nickname, and "-t" for the trust attributes, modifies trust attributes.
+
+"certutil -S -d" followed by a database path, "-n" for the nickname, "-s" for the subject, and "-x" for creating a self-signed certificate.
+
+And "certutil -C -d" followed by a database path, "-c" for the issuer, "-i" for the CSR input file, and "-o" for the output certificate, signs a certificate request.
+
+OpenSSL quick reference
+
+Here's a quick reference for commonly used OpenSSL commands:
+
+"openssl req -text -noout -in" followed by a CSR file path views the CSR contents.
+
+"openssl x509 -text -noout -in" followed by a certificate file path views the certificate contents.
+
+"openssl verify -CAfile" followed by a CA file path and a certificate file path verifies a certificate against a PEM CA.
+
+"openssl s_client -connect" followed by a host and port tests a TLS connection.
+
+"openssl x509 -in" followed by a certificate file path and "-noout -dates" shows the certificate validity period.
+
+"openssl x509 -in" followed by a certificate file path and "-noout -issuer" shows the certificate issuer.
+
+And "openssl x509 -in" followed by a certificate file path and "-noout -subject" shows the certificate subject.
+
+Troubleshooting Guide
+
+Common issues and solutions
+
+Here are some common issues you may encounter, their symptoms, and solutions:
+
+Database locked. If you see the error "SEC_ERROR_LEGACY_DATABASE: database is in an old, unsupported format", remove the old database files and reinitialize with certutil -N.
+
+Wrong password. If certutil reports "unable to authenticate to token", verify the password and check the password file contents.
+
+Insufficient permissions. If you encounter "SEC_ERROR_PKCS11_DEVICE_ERROR", check the file permissions on the database directory. They should be set to 700.
+
+Missing intermediate certificate. If you see "unable to get local issuer certificate", add the intermediate CA to the trust store or chain file.
+
+Expired certificate. If you get "certificate has expired", request a new certificate, or adjust the system time for testing purposes.
+
+Key not found. If you see "could not find certificate named X: SEC_ERROR_BAD_DATABASE", verify the nickname, list keys with the -K flag, and regenerate if necessary.
+
+PQC algorithm unsupported. If you encounter "mldsa65 is neither a key-type... SEC_ERROR_INVALID_ARGS", set the crypto policy to DEFAULT:TEST-PQ, confirm with update-crypto-policies --show, and verify that NSS supports ML-DSA.
+
+Log file locations
+
+When troubleshooting PKI operations, check these log locations:
+
+NSS operations typically have no logs, but you can use the -v flag for verbose output.
+
+For system crypto policy, check /var/log/messages or use journalctl.
+
+For OpenSSL operations, use the -debug flag for detailed output.
+
+Additional Resources
+
+Documentation
+
+Refer to the Red Hat Certificate System 11 Documentation at access.redhat.com.
+
+Review the NSS Tools Reference at firefox-source-docs.mozilla.org.
+
+Learn about NIST Post-Quantum Cryptography at csrc.nist.gov.
+
+And refer to NIST FIPS 204 for ML-DSA at csrc.nist.gov.
+
+Training materials
+
+Module 2 covers Directory Server Installation and Management.
+
+Module 3 covers Root CA Installation.
+
+Module 4 covers the RHCS Web UI.
+
+Module 5 covers the RHCS Command Line client.
+
+Best practices
+
+Always use strong database passwords containing at least 12 characters with mixed case, numbers, and symbols.
+
+Keep password files secure with mode 600 and never commit them to version control.
+
+Use ML-DSA-65 for course enablement; use ML-DSA-87 only for challenge or advanced work.
+
+Maintain certificate chain files for all issued certificates.
+
+Regularly verify certificate expiration dates.
+
+Document subject DN conventions for your organization.
+
+Back up NSS databases before making major changes.
+
+Test certificate validation in development before production deployment.
+
+Summary
+
+This module has covered essential PKI command line operations required for RHCS 11 and PQC certificate management.
+
+Key concepts covered include NSS database architecture and file structure, certutil commands for certificate and key operations, PQC algorithm support, specifically ML-DSA, in RHCS 11, trust store management and certificate validation, and system crypto policies and PQC enablement.
+
+Practical skills you've developed include how to initialize and manage NSS databases, generate PQC key pairs using ML-DSA-65, create certificate signing requests, import and manage trusted CA certificates, and validate certificate chains and troubleshoot errors.
+
+The next module, Module 2, builds on these command line skills to install and configure Red Hat Directory Server, which serves as the backend database for RHCS Certificate Authority instances.
+
+You can download the course PDF from the attachments.

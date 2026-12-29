@@ -1,0 +1,27 @@
+PKI Command Line Essentials
+
+Introduction
+
+Welcome to the PKI Command Line Essentials course, also known as RHCS Enablement Module 01.
+
+This module builds foundational Network Security Services, or NSS, and certutil skills for Red Hat Certificate System, or RHCS, version 11 and Post-Quantum Cryptography, or PQC. You work directly with NSS databases, PQC keys, certificate signing requests (also called CSRs), and trust stores at the command line. This course deliberately does not cover CA topology or pkispawn — those are addressed in later modules. This is the foundational module; all later CA modules (3, 6, and 7) build on the skills practiced here.
+
+Objectives
+
+On completing this course, you should be able to:
+
+Describe NSS database architecture and how RHCS uses it to store keys and certificates.
+
+Use certutil for certificate and key management in an NSS database.
+
+Generate Post-Quantum Cryptography, or PQC, key pairs using ML-DSA.
+
+Create certificate signing requests, or CSRs, including requests with Subject Alternative Names.
+
+Manage trust stores and perform certificate validation at the command line.
+
+Prerequisites
+
+This course assumes that you have the following prior experience: basic Linux command line skills, an understanding of PKI concepts such as certificates, keys, and CSRs, and access to a lab system called pki-admin-1 where you can run commands as lab-user with sudo.
+
+Please note: This publication contains content or media that is generated or assisted by AI tools. All the training deliverables have primarily human authorship, and all content was reviewed by a human domain expert.

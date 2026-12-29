@@ -1,0 +1,89 @@
+Trust Store Management
+
+This page builds a self-signed Root CA, exports it, imports it into a second NSS database, and then manages trust on that import. This follows the standard pattern for working with a trust store when a CA was created elsewhere.
+
+Create an example Root CA
+
+Before importing a trust anchor, create a self-signed Root CA and export its certificate. Export is needed because the import -A command needs a PEM file. It does not create the CA.
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Create a self-signed Root CA in ~/nssdb. Run the following command on multiple lines:
+
+"certutil -S -d ~/nssdb -n Example Root CA"
+"-s CN=Example Root CA,ou=PKI,o=Red Hat Example Organization"
+"-t CT,C,C -x -k mldsa -q ml-dsa-65 -v 120"
+"-f ~/nssdb/password.txt"
+"--keyUsage certSigning,crlSigning"
+"-2"
+
+Important: Do not pipe answers with a heredoc. Without a noise file, certutil prompts for keyboard entropy first. A heredoc consumes those prompts and the command fails. Complete the interactive prompts as follows:
+
+When asked to generate a random seed, type until the progress meter is full, then press Enter.
+
+When asked "Is this a CA certificate", enter y.
+
+When asked "Enter the path length constraint", enter -1.
+
+When asked "Is this a critical extension", enter y.
+
+Note: The -x flag self-signs. The -t "CT,C,C" flag sets trust at creation time. The -2 flag enables the Basic Constraints extension prompts mentioned above.
+
+Step 3: List certificates to confirm the new Root CA. Run "certutil -L -d ~/nssdb".
+
+Expected output includes the Example Root CA with trust attributes shown as "CTu,Cu,Cu". Other nicknames from earlier steps may also appear.
+
+In trust output, the letter u means this NSS database holds the private key for that certificate. A self-signed CA created with -S therefore shows "CTu,Cu,Cu". Importing the same PEM with -A into another database, containing only the cert without the private key, typically shows "CT,C,C" without u.
+
+Step 4: Confirm the private key is bound to the certificate nickname, not orphan. Run "certutil -K -d ~/nssdb -f ~/nssdb/password.txt".
+
+Expected output shows earlier orphan keys may still appear, with CKA_IDs that vary. Look for the Example Root CA entry with text like "NSS Certificate DB:Example Root CA" instead of "(orphan)".
+
+Step 5: Export the Root CA certificate to PEM by running "certutil -L -d ~/nssdb -n Example Root CA -a > ~/example-root-ca.pem".
+
+Import CA certificates
+
+Demonstrate importing that PEM into a separate NSS database. This follows the usual trust store pattern when the CA was created elsewhere.
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Create an import-target database. Run:
+
+"mkdir -p ~/nssdb-trust-import"
+"chmod 700 ~/nssdb-trust-import"
+"certutil -N -d ~/nssdb-trust-import -f ~/nssdb/password.txt"
+
+Step 3: Import the Root CA certificate with trust flags. Run:
+
+"certutil -A -d ~/nssdb-trust-import -n Example Root CA -t CT,C,C"
+"-i ~/example-root-ca.pem -f ~/nssdb/password.txt"
+
+The trust flags work as follows, with three slots for SSL, S/MIME, and object-signing:
+
+CT for SSL means trusted CA and trusted for client authentication.
+
+C for S/MIME means trusted CA.
+
+C for object-signing means trusted CA.
+
+Subordinate CA PEMs use the same -A pattern. They often use trust ",," because trust is inherited from the trusted root, not because they are a different certificate type.
+
+Step 4: Verify the import by running "certutil -L -d ~/nssdb-trust-import".
+
+Expected output shows the Example Root CA with trust attributes "CT,C,C". This contains the certificate only, with no private key in this database.
+
+Compare this with ~/nssdb, where the same nickname shows "CTu,Cu,Cu" because that database holds the private key.
+
+Set trust attributes
+
+Use certutil -M on the import database, which is a cert-only trust anchor, so you can see flag changes clearly. Clear one trust slot, list, then restore it.
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Remove object-signing trust by clearing the third slot. Run "certutil -M -d ~/nssdb-trust-import -n Example Root CA -t CT,C,"
+
+Step 3: List and confirm the change shows "CT,C," by running "certutil -L -d ~/nssdb-trust-import".
+
+Step 4: Restore full CA trust in all three slots by running "certutil -M -d ~/nssdb-trust-import -n Example Root CA -t CT,C,C".
+
+Step 5: List again to confirm it is back to "CT,C,C".

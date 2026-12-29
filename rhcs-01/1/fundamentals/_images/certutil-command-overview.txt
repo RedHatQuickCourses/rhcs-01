@@ -1,0 +1,73 @@
+certutil Command Overview
+
+certutil is your entry point into the NSS database. It is the primary command line tool for every database operation you perform in this module. It is provided by the nss-tools package.
+
+The certutil command grammar
+
+certutil follows a consistent two-part grammar that makes commands easy to read once you know the pattern:
+
+An uppercase letter is the primary command, and there is only ever one per invocation. For example, -N means new database, -L means list, -K means list keys, and -G means generate key.
+
+Lowercase letters are options that modify or supply values to that primary command.
+
+The same letter can appear in both cases with different meanings. For example, with the primary command -K which lists keys, a lowercase -k selects a specific key type. Reading a command, first find the single uppercase letter to know what it does, then read the lowercase options to know the specifics.
+
+Common certutil operations
+
+Database initialization: Create a new NSS database with a password using the -N option.
+
+Key generation: Generate RSA, EC, or PQC key pairs using the -G option.
+
+CSR generation: Create certificate signing requests using the -R option.
+
+Certificate management: Import, export, list, and delete certificates using -A, -L, and -D options.
+
+Trust store operations: Add, remove, and modify trusted CA certificates using -A, -M, and -D options.
+
+Database initialization
+
+Initialize a new NSS database in a directory with the -N flag. The command is "certutil -N -d" followed by the path to the database. This prompts for a password that will be used to encrypt private keys. The uppercase N is the standard way to build a new database.
+
+Key generation options
+
+Generate different key types with the -G flag. The key type is set with -k. RSA uses -g for key size, while elliptic-curve and PQC algorithms use -q for the curve or parameter set.
+
+For an RSA key, which is traditional, use the -g flag for size, commonly 2048, 3072, or 4096 bits. The command is "certutil -G -d" followed by the path, "-k rsa -g" followed by the size.
+
+For an EC key using elliptic curve, use the -q flag with a curve name such as secp256r1 or nistp384. The command is "certutil -G -d" followed by the path, "-k ec -q" followed by the curve name.
+
+For an ML-DSA key for PQC, use the -q flag with a parameter set such as ml-dsa-44, ml-dsa-65, or ml-dsa-87. The command is "certutil -G -d" followed by the path, "-k mldsa -q" followed by the parameter set.
+
+PQC key generation is covered in depth in the PQC Algorithm Support section.
+
+Certificate management
+
+To list all certificates, run "certutil -L -d" followed by the path to the database.
+
+To view a specific certificate by nickname, run "certutil -L -d" followed by the path, "-n" and the quoted nickname.
+
+To import or add a certificate, run "certutil -A -d" followed by the path, "-n" for the nickname, "-t" for the trust flags, and "-i" for the certificate file.
+
+To delete a certificate, run "certutil -D -d" followed by the path and "-n" for the nickname.
+
+A few practical notes:
+
+Nicknames that contain spaces must be quoted, for example "Example Root CA". Many practitioners use underscores in nicknames to avoid quoting on the command line.
+
+For a certificate on an HSM token, the nickname is prefixed with the token name and a colon, for example "Entrust:MyCert", and you specify the token with the -h flag.
+
+Be careful with deletion commands. There are two deletion commands, and the difference matters. The -D flag deletes the certificate only. The -F flag deletes the certificate and its key. Know exactly which you intend. A good habit is to treat certificate deletion and key deletion as two deliberate, separate actions. On an HSM, remember that "certutil -D" is sent through the PKCS#11 library module, and the HSM may refuse to honor it.
+
+Trust store operations
+
+Managing trusted CA certificates uses the same primary commands plus trust flags, specified with the -t option.
+
+To add a trusted CA, run "certutil -A -d" followed by the path, "-n" for the CA certificate name, "-t" followed by the trust flags such as "CT,C,C", and "-i" for the CA certificate file.
+
+To list only trusted CAs and filter for the CA flag, run "certutil -L -d" followed by the path, piped to grep for the CA flag.
+
+To modify the trust attributes of an existing certificate, run "certutil -M -d" followed by the path, "-n" for the certificate name, and "-t" followed by the new trust flags.
+
+To remove a trusted CA, run "certutil -D -d" followed by the path and "-n" for the CA certificate name.
+
+The -M, or modify, command is how you change trust flags after import. You supply the new flags with the -t option. Trust flags and their meanings are detailed in the Trust Store Concepts section.

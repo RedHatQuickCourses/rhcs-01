@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Appendix :: PKI Command Line Essentials</title>
+    <link rel="prev" href="../hands-on-lab/lab-summary.html">
+    <meta name="generator" content="Antora 3.2.0-alpha.12">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/tabs.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/collapsible.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/reading-time.css">
+    <link rel="stylesheet" href="../../../_/css/vendor/audio-transcript.css">
+    <script>var uiRootPath = '../../../_'</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://www.redhat.com" target="_blank"><img src="../../../_/img/redhat-logo.png" height="40px" alt="Red Hat"></a>
+      <a class="navbar-item" style="font-size: 24px; color: white" href="../../..">PKI Command Line Essentials</a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="https://github.com/RedHatQuickCourses/REPLACEREPONAME/issues" target="_blank">Report Issues</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="rhcs-01" data-version="1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">PKI Command Line Essentials</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../LABENV/index.html">Lab Environment</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../fundamentals/index.html">Fundamentals</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/nss-database-architecture.html">NSS Database Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/certutil-command-overview.html">certutil Command Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/pqc-algorithm-support.html">PQC Algorithm Support</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../fundamentals/trust-store-concepts.html">Trust Store Concepts</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../walkthrough/index.html">Walkthrough</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/nss-database-setup.html">NSS Database Setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/pqc-key-generation.html">PQC Key Generation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-signing-request-creation.html">Certificate Signing Request Creation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/trust-store-management.html">Trust Store Management</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../walkthrough/certificate-validation.html">Certificate Validation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../hands-on-lab/index.html">Hands-on Lab</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-1-create-nss-database.html">Exercise 1: Create NSS Database</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-2-enable-pqc-policy-and-generate-ml-dsa-key.html">Exercise 2: Enable PQC Policy and Generate ML-DSA Key</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-3-create-csrs.html">Exercise 3: Create CSRs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-4-trust-store.html">Exercise 4: Trust Store</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/exercise-5-issue-and-validate.html">Exercise 5: Issue and Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../hands-on-lab/lab-summary.html">Lab Summary</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="appendix.html">Appendix</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">PKI Command Line Essentials</span>
+    <span class="version">1</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <a class="title" href="../index.html">PKI Command Line Essentials</a>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">PKI Command Line Essentials</a></li>
+    <li><a href="appendix.html">Appendix</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-transcript-src="appendix.txt">
+<h1 class="page">Appendix</h1>
+<div class="sect1">
+<h2 id="_command_reference"><a class="anchor" href="#_command_reference"></a>Command Reference</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_certutil_quick_reference"><a class="anchor" href="#_certutil_quick_reference"></a>certutil quick reference</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Command</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -N -d &lt;db&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Initialize a new NSS database.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -L -d &lt;db&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List certificates.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -K -d &lt;db&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List private keys.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -G -d &lt;db&gt; -k &lt;type&gt; [-q &lt;param&gt;]</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate a key pair (no <code>-n</code>; nickname is for CSR/cert steps).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -R -d &lt;db&gt; -k &lt;cka_id&gt; -n &lt;nick&gt; -s &lt;subject&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create a CSR from an existing key (CKA_ID from <code>-K</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -A -d &lt;db&gt; -n &lt;nick&gt; -t &lt;trust&gt; -i &lt;file&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add/import a certificate.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -D -d &lt;db&gt; -n &lt;nick&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete a certificate (and its key if present in the same DB).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -M -d &lt;db&gt; -n &lt;nick&gt; -t &lt;trust&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Modify trust attributes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -S -d &lt;db&gt; -n &lt;nick&gt; -s &lt;subject&gt; -x</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Create a self-signed certificate.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil -C -d &lt;db&gt; -c &lt;issuer&gt; -i &lt;csr&gt; -o &lt;cert&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sign a certificate request.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_openssl_quick_reference"><a class="anchor" href="#_openssl_quick_reference"></a>OpenSSL quick reference</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Command</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl req -text -noout -in &lt;csr&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">View CSR contents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl x509 -text -noout -in &lt;cert&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">View certificate contents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl verify -CAfile &lt;ca&gt; &lt;cert&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verify a certificate against a PEM CA.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl s_client -connect &lt;host:port&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Test a TLS connection.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl x509 -in &lt;cert&gt; -noout -dates</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show certificate validity period.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl x509 -in &lt;cert&gt; -noout -issuer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show certificate issuer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>openssl x509 -in &lt;cert&gt; -noout -subject</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Show certificate subject.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_troubleshooting_guide"><a class="anchor" href="#_troubleshooting_guide"></a>Troubleshooting Guide</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_common_issues_and_solutions"><a class="anchor" href="#_common_issues_and_solutions"></a>Common issues and solutions</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Issue</th>
+<th class="tableblock halign-left valign-top">Symptom</th>
+<th class="tableblock halign-left valign-top">Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Database locked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SEC_ERROR_LEGACY_DATABASE: &#8230;&#8203; database is in an old, unsupported format</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remove old database files and reinitialize with <code>certutil -N</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wrong password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certutil: unable to authenticate to token</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verify the password and check the password-file contents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insufficient permissions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SEC_ERROR_PKCS11_DEVICE_ERROR</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check file permissions on the database directory (should be <code>700</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing intermediate cert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>unable to get local issuer certificate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add the intermediate CA to the trust store or chain file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Expired certificate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>certificate has expired</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request a new certificate, or adjust the system time for testing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Key not found</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>could not find certificate named "X": SEC_ERROR_BAD_DATABASE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verify the nickname, list keys with <code>-K</code>, regenerate if necessary.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PQC algorithm unsupported</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mldsa65 is neither a key-type&#8230;&#8203; SEC_ERROR_INVALID_ARGS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set <code>DEFAULT:TEST-PQ</code>, confirm with <code>update-crypto-policies --show</code>, and verify NSS supports ML-DSA.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_log_file_locations"><a class="anchor" href="#_log_file_locations"></a>Log file locations</h3>
+<div class="paragraph">
+<p>When troubleshooting PKI operations, check these logs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NSS operations: typically no logs&#8201;&#8212;&#8201;use the <code>-v</code> flag for verbose output.</p>
+</li>
+<li>
+<p>System crypto policy: <code>/var/log/messages</code> or <code>journalctl</code>.</p>
+</li>
+<li>
+<p>OpenSSL operations: use the <code>-debug</code> flag for detailed output.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_additional_resources"><a class="anchor" href="#_additional_resources"></a>Additional Resources</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_documentation"><a class="anchor" href="#_documentation"></a>Documentation</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Red Hat Certificate System 11 Documentation: <a href="https://access.redhat.com/documentation/en-us/red_hat_certificate_system/" target="_blank" rel="noopener">access.redhat.com</a></p>
+</li>
+<li>
+<p>NSS Tools Reference: <a href="https://firefox-source-docs.mozilla.org/security/nss/tools/" target="_blank" rel="noopener">firefox-source-docs.mozilla.org</a></p>
+</li>
+<li>
+<p>NIST Post-Quantum Cryptography: <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">csrc.nist.gov</a></p>
+</li>
+<li>
+<p>NIST FIPS 204 (ML-DSA): <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">csrc.nist.gov</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_training_materials"><a class="anchor" href="#_training_materials"></a>Training materials</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Module 2: Directory Server Installation and Management</p>
+</li>
+<li>
+<p>Module 3: Root CA Installation</p>
+</li>
+<li>
+<p>Module 4: RHCS Web UI</p>
+</li>
+<li>
+<p>Module 5: RHCS Command Line (<code>pki</code> client)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_best_practices"><a class="anchor" href="#_best_practices"></a>Best practices</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Always use strong database passwords (12+ characters, mixed case, numbers, symbols).</p>
+</li>
+<li>
+<p>Keep password files secure (mode <code>600</code>) and never commit them to version control.</p>
+</li>
+<li>
+<p>Use ML-DSA-65 for course enablement; ML-DSA-87 for challenge/advanced only.</p>
+</li>
+<li>
+<p>Maintain certificate chain files for all issued certificates.</p>
+</li>
+<li>
+<p>Regularly verify certificate expiration dates.</p>
+</li>
+<li>
+<p>Document subject DN conventions for your organization.</p>
+</li>
+<li>
+<p>Back up NSS databases before major changes.</p>
+</li>
+<li>
+<p>Test certificate validation in development before production deployment.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This module covered essential PKI command-line operations required for RHCS 11 and PQC certificate management.</p>
+</div>
+<div class="paragraph">
+<p><strong>Key concepts:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NSS database architecture and file structure.</p>
+</li>
+<li>
+<p><code>certutil</code> command for certificate and key operations.</p>
+</li>
+<li>
+<p>PQC algorithm support (ML-DSA) in RHCS 11.</p>
+</li>
+<li>
+<p>Trust store management and certificate validation.</p>
+</li>
+<li>
+<p>System crypto policies and PQC enablement.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Practical skills:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Initialize and manage NSS databases.</p>
+</li>
+<li>
+<p>Generate PQC key pairs (ML-DSA-65).</p>
+</li>
+<li>
+<p>Create certificate signing requests.</p>
+</li>
+<li>
+<p>Import and manage trusted CA certificates.</p>
+</li>
+<li>
+<p>Validate certificate chains and troubleshoot errors.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Next module:</strong> Module 2 builds on these CLI skills to install and configure Red Hat Directory Server, which serves as the backend database for RHCS Certificate Authority instances.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_course_pdf"><a class="anchor" href="#_course_pdf"></a>Course PDF</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="_attachments/rhcs-01.pdf">Download Course PDF</a></p>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../hands-on-lab/lab-summary.html">Lab Summary</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <img src="../../../_/img/rhl-logo-red.png" height="40px" alt="Red Hat"  href="https://redhat.com" >
+</footer><script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script defer src="../../../_/js/vendor/tabs.js"></script>
+<script defer src="../../../_/js/vendor/reading-time.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

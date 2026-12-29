@@ -1,0 +1,58 @@
+Exercise 4: Trust Store
+
+Step 1: Ensure you are logged in to pki-admin-1 as lab-user.
+
+Step 2: Create a self-signed Lab Root CA with interactive prompts. Do not use a heredoc. Run the following command on multiple lines:
+
+"certutil -S -d ~/lab01-nssdb -n Lab Root CA"
+"-s CN=Lab Root CA,ou=PKI,o=Red Hat Example Organization"
+"-t CT,C,C -x -k mldsa -q ml-dsa-65 -v 120"
+"-f ~/lab01-nssdb/password.txt"
+"--keyUsage certSigning,crlSigning"
+"-2"
+
+Answer the interactive prompts:
+
+Type until the random seed meter is full, then press Enter.
+
+When asked "CA certificate", answer y.
+
+When asked "Path length", answer -1.
+
+When asked "Critical extension", answer y.
+
+Step 3: List certificates and keys by running:
+
+"certutil -L -d ~/lab01-nssdb"
+"certutil -K -d ~/lab01-nssdb -f ~/lab01-nssdb/password.txt"
+
+Checkpoint: Lab Root CA shows "CTu,Cu,Cu". The -K output lists "NSS Certificate DB:Lab Root CA", not "(orphan)", for that key.
+
+Step 4: Export the Root CA PEM by running "certutil -L -d ~/lab01-nssdb -n Lab Root CA -a > ~/lab-root-ca.pem".
+
+Step 5: Import into a second database and confirm cert-only trust showing "CT,C,C". Run:
+
+"mkdir -p ~/lab01-trust-test"
+"chmod 700 ~/lab01-trust-test"
+"certutil -N -d ~/lab01-trust-test -f ~/lab01-nssdb/password.txt"
+"certutil -A -d ~/lab01-trust-test -n Lab Root CA -t CT,C,C"
+"-i ~/lab-root-ca.pem -f ~/lab01-nssdb/password.txt"
+"certutil -L -d ~/lab01-trust-test"
+
+Checkpoint: Lab Root CA shows "CT,C,C" without u.
+
+Step 6: Change trust, list, restore, then list again. Run:
+
+"certutil -M -d ~/lab01-trust-test -n Lab Root CA -t CT,C,"
+"certutil -L -d ~/lab01-trust-test"
+"certutil -M -d ~/lab01-trust-test -n Lab Root CA -t CT,C,C"
+"certutil -L -d ~/lab01-trust-test"
+
+Checkpoint: Trust shows "CT,C," in the first list after the change, then "CT,C,C" again after restoration.
+
+Step 7: Delete the imported CA from the trust-test database by running:
+
+"certutil -D -d ~/lab01-trust-test -n Lab Root CA"
+"certutil -L -d ~/lab01-trust-test"
+
+Checkpoint: No certificates remain in ~/lab01-trust-test.

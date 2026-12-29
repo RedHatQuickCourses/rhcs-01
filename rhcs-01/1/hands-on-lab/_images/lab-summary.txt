@@ -1,0 +1,33 @@
+Lab Summary
+
+Skills practiced
+
+NSS database creation and password-file initialization.
+
+System crypto policy enablement for PQC.
+
+PQC key generation using ML-DSA-65 without the -n flag on -G.
+
+CSR creation from an existing key CKA_ID, including those with Subject Alternative Names.
+
+Trust store operations: create, import, modify, and delete.
+
+Certificate issuance and OpenSSL verification using both PEM and system trust.
+
+Key takeaways
+
+Use "-k mldsa -q ml-dsa-65" for key generation. When creating a CSR, use the CKA_ID with the -k flag on the -R command.
+
+The letter u in the trust flags means the private key is in that NSS database.
+
+The command "openssl verify -CAfile" is independent of the NSS database. It uses a PEM file or the system store.
+
+System verification requires the CA in /etc/pki/ca-trust/source/anchors/ followed by running update-ca-trust.
+
+Next steps
+
+Module 2 covers Directory Server certificates.
+
+Module 3 covers RHCS CA installation.
+
+Modules 4 and 5 cover the Web UI and pki client certificate operations.

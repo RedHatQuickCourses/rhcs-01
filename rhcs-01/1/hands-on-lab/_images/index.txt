@@ -1,0 +1,19 @@
+Hands-on Lab
+
+Now it is your turn. This lab mirrors the Walkthrough, but you drive the commands yourself using a separate working directory at ~/lab01-nssdb so your lab work stays isolated from the demonstration database at ~/nssdb.
+
+The lab is organized as five short exercises that build on one another:
+
+Exercise 1: Create an NSS database.
+
+Exercise 2: Enable the PQC crypto policy and generate ML-DSA keys.
+
+Exercise 3: Create CSRs, with and without SAN.
+
+Exercise 4: Build and manage a trust store around a self-signed Lab Root CA.
+
+Exercise 5: Issue and validate an end-entity certificate.
+
+Each step includes a Checkpoint describing the output you should see, so you can confirm you are on track before moving on.
+
+Work as lab-user on pki-admin-1 and use sudo where root is required. The skills you practice here transfer directly to the CA modules later in the curriculum, where these same operations manage real issuing authorities.
